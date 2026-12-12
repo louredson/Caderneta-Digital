@@ -60,7 +60,21 @@ O intervalo de abertura a merge é usado aqui como aproximação do tempo de cic
 
 A actividade rastreável concentra-se nas Sprints 3 e 4 e consiste em documentação. Não se deve interpretar o zero das Sprints 1, 2 ou 5 como prova de que ninguém trabalhou: indica ausência de integração observável no repositório consultado. A acção de melhoria é registar cada mudança no quadro no próprio dia, preencher Iteration, guardar datas de início/fim e limitar Em curso a três itens. Na próxima retrospectiva, comparar throughput por tipo de item e tempo de ciclo de ponta a ponta.
 
-## 4. Evidências visuais a inserir antes da entrega
+## 4. Etiquetas de Sprint e alvos verificáveis
+
+O enunciado pede uma etiqueta Git no último commit de cada Sprint. A listagem de referências consultada em 12/12 mostra apenas `sprint-3`, actualmente apontada para `2c2b6ac` (actualização do README em 03/12), que não é o último merge da Sprint 3.
+
+| Sprint | Situação da etiqueta | Commit que o histórico permite identificar |
+|---|---|---|
+| 1 | Sem merge na janela 24–27/11; não foi localizado commit da Sprint no repositório | Sem alvo comprovável. |
+| 2 | Sem merge na janela 28/11–01/12; o repositório só começa em 03/12 | Sem alvo comprovável. |
+| 3 | `sprint-3` existe, mas aponta para `2c2b6ac`; precisa de correcção | Último merge da janela: `10d1698` (PR #16, 05/12). |
+| 4 | Etiqueta não localizada | Último merge da janela: `c9877d1` (PR #19, 07/12). |
+| 5 | Sprint em curso em 12/12 | Confirmar o último merge depois de 13/12. |
+
+As etiquetas das Sprints 1 e 2 não devem ser apontadas para commits posteriores como se esses commits tivessem ocorrido naquelas datas. O conector GitHub disponível para esta sessão permite consultar referências, mas não criar ou actualizar etiquetas; a pasta de trabalho aberta também não contém um repositório Git. O responsável com acesso local pode corrigir/criar as etiquetas da Sprint 3 e 4 depois de confirmar estes alvos e fazer `git push --tags`. Não criar a etiqueta sprint-5 antes do fecho da Sprint.
+
+## 5. Evidências visuais a inserir antes da entrega
 
 As capturas ainda não estão anexadas a este rascunho. Inserir apenas capturas reais, com dados fictícios e sem expor credenciais:
 
