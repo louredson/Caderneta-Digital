@@ -14,6 +14,19 @@ O enunciado define cinco Sprints de quatro dias reais, cada uma correspondente a
 | 4 | 06–09/12 | PR #19 (requisitos), 07/12 | Um PR documental integrado; sem PR de implementação observado. |
 | 5 | 10–13/12 | Nenhuma até 12/12, no histórico consultado | Sprint em curso; actualizar depois da entrega. |
 
+## Auditoria das revisões solicitadas
+
+A verificação retrospectiva confirma três PRs de Faustino integrados e nenhum PR #2:
+
+| PR | Conteúdo | Resultado da revisão publicado | Observação |
+|---|---|---|---|
+| #16 | Actualização de `processo.md` | APPROVED por louredson, corpo vazio | Não há comentário que explique o que foi verificado. |
+| #17 | Diagrama de casos de uso e modelo de dados | APPROVED por louredson, corpo vazio | O PR alterou dois PNG; sem comentário textual não há evidência da revisão semântica. |
+| #19 | `docs/requisitos.md` | APPROVED por louredson, corpo vazio | Encontrada referência quebrada: a secção 7 aponta para `docs/casos-de-uso.png` e `docs/modelo-de-dados.png`, mas ambos os ficheiros estão na raiz do repositório. A partir de `docs/requisitos.md`, os caminhos relativos correctos são `../casos-de-uso.png` e `../modelo-de-dados.png`. |
+| #2 | Não localizado | — | A issue #2 («Autenticação por palavra-passe») permanece aberta; não existe PR #2 no histórico. |
+
+A issue #2 não deve ser confundida com o PR #2: não há PR para rever. Também não há PR de implementação observável para as issues #6–#9, portanto a implementação do PR 3 não pode partir de uma `main` com os PRs anteriores integrados neste repositório.
+
 ## 2. Actividade 11 — classificação das revisões
 
 Foram consultadas as revisões submetidas aos PRs #16, #17 e #19. Cada PR tem uma aprovação de `louredson` com o corpo vazio. Não foram encontrados comentários textuais nem comentários inline substantivos nesses PRs. Portanto, a amostra classificada contém **0 comentários**; não há comentários a distribuir pelas categorias de Bacchelli e Bird (2013). Uma aprovação vazia é uma decisão de revisão, não uma explicação do que foi inspeccionado.
