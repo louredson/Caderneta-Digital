@@ -5,7 +5,7 @@ Projecto integrador de Engenharia de Software I (ISPTEC), Lab #02: Scrum, Kanban
 | | |
 |---|---|
 | Grupo / turma | [preencher: n.º do grupo] · turma M3 |
-| Membros | Faustino Miguel (n.º 20230749) · Edson Lourenço (n.º [preencher]) · Dorivaldo Pinto (n.º [preencher]) |
+| Membros | Faustino Miguel (n.º 20230749) · Edson Lourenço (n.º [preencher]) · Dorivaldo Pinto (n.º 20232033) |
 | Repositório | https://github.com/louredson/Caderneta-Digital |
 | Quadro Kanban (GitHub Projects) | https://github.com/users/louredson/projects/1 |
 | Aplicação publicada (opcional) | Não publicada |
