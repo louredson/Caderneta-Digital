@@ -1,0 +1,93 @@
+import { useState, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { Pencil, Plus, UserX } from 'lucide-react'
+import { StatusBadge } from './common'
+import { api } from '@/lib/api'
+import { useData, useSession } from '@/lib/session'
+import type { Klass, Measure, Student } from '@/lib/tipos'
+
+const msg = (e: unknown) => (e instanceof Error ? e.message : 'Não foi possível guardar. Tente novamente.')
+const numero = (id: string) => Number(id.replace(/\D/g, ''))
+
+/** Estado de uma medida: editável por quem pode escrever, só leitura para a direção. */
+export function MeasureStatus({ m }: { m: Measure }) {
+  const { canWrite } = useSession(); const { reload } = useData(); const [err, setErr] = useState('')
+  if (!canWrite) return <StatusBadge status={m.status} />
+  async function change(estado: string) {
+    setErr('')
+    try { await api(`/medidas/${numero(m.id)}`, { method: 'PATCH', json: { estado } }); await reload() } catch (e) { setErr(msg(e)) }
+  }
+  return <span className="inline-flex flex-col items-start gap-1">
+    <select className="field !min-h-9 !w-auto !py-1 text-sm" aria-label={`Estado da medida: ${m.name}`} value={m.status} onChange={(e) => change(e.target.value)}>
+      <option>Pendente</option><option>Cumprida</option><option>Incumprida</option>
+    </select>
+    {err && <span role="alert" className="text-xs text-[#a34442]">{err}</span>}
+  </span>
+}
+
+/** Estado da ocorrência (Nova, Em curso, Resolvida). */
+export function IncidentStatusControl({ incidentId, status }: { incidentId: string; status: string }) {
+  const { canWrite } = useSession(); const { reload } = useData(); const [err, setErr] = useState('')
+  if (!canWrite) return null
+  async function change(estado: string) {
+    setErr('')
+    try { await api(`/ocorrencias/${numero(incidentId)}/estado`, { method: 'PATCH', json: { estado } }); await reload() } catch (e) { setErr(msg(e)) }
+  }
+  return <label className="ml-auto flex items-center gap-2 text-sm font-semibold">Alterar estado
+    <select className="field !min-h-9 !w-auto !py-1" value={status} onChange={(e) => change(e.target.value)}>
+      <option>Nova</option><option>Em curso</option><option>Resolvida</option>
+    </select>{err && <span role="alert" className="text-xs font-normal text-[#a34442]">{err}</span>}
+  </label>
+}
+
+/** Formulário para registar uma medida numa ocorrência. */
+export function AddMeasure({ incidentId, students }: { incidentId: string; students: Student[] }) {
+  const { canWrite } = useSession(); const { reload } = useData()
+  const [open, setOpen] = useState(false); const [err, setErr] = useState('')
+  if (!canWrite) return null
+  if (!open) return <button className="btn btn-light mb-4" onClick={() => setOpen(true)}><Plus size={16} /> Adicionar medida</button>
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setErr('')
+    const f = new FormData(e.currentTarget)
+    try {
+      await api('/medidas', { method: 'POST', json: { ocorrenciaId: numero(incidentId), alunoId: Number(f.get('aluno')), descricao: f.get('descricao'), prazo: f.get('prazo') || null } })
+      setOpen(false); await reload()
+    } catch (e2) { setErr(msg(e2)) }
+  }
+  return <form onSubmit={submit} className="mb-4 flex flex-wrap items-end gap-3 rounded-lg bg-muted p-4">
+    <div><label htmlFor="m-aluno" className="mb-1 block text-sm font-semibold">Aluno</label>
+      <select id="m-aluno" name="aluno" className="field" required>{students.map((s) => <option key={s.id} value={s.dbId}>{s.name}</option>)}</select></div>
+    <div className="min-w-56 flex-1"><label htmlFor="m-desc" className="mb-1 block text-sm font-semibold">Medida aplicada</label>
+      <input id="m-desc" name="descricao" maxLength={255} className="field" placeholder="Ex.: Advertência escrita" required /></div>
+    <div><label htmlFor="m-prazo" className="mb-1 block text-sm font-semibold">Prazo</label><input id="m-prazo" name="prazo" type="date" className="field" /></div>
+    <button className="btn btn-primary">Guardar medida</button><button type="button" className="btn btn-light" onClick={() => setOpen(false)}>Cancelar</button>
+    {err && <p role="alert" className="w-full text-sm text-[#a34442]">{err}</p>}
+  </form>
+}
+
+/** Editar e desactivar um aluno (o histórico mantém-se). */
+export function StudentActions({ student }: { student: Student }) {
+  const { canWrite } = useSession(); const { reload } = useData(); const nav = useNavigate()
+  const [confirm, setConfirm] = useState(false); const [err, setErr] = useState('')
+  if (!canWrite) return null
+  async function desactivar() {
+    try { await api(`/alunos/${student.dbId}`, { method: 'PATCH', json: { ativo: false } }); await reload(); nav('/alunos') } catch (e) { setErr(msg(e)) }
+  }
+  return <div className="mb-5 flex flex-wrap items-center gap-3">
+    <Link to={`/alunos/${student.id}/editar`} className="btn btn-light"><Pencil size={16} /> Editar aluno</Link>
+    {!confirm ? <button className="btn btn-light" onClick={() => setConfirm(true)}><UserX size={16} /> Desactivar aluno</button>
+      : <span className="flex items-center gap-2 rounded-lg bg-muted p-2 text-sm">O aluno deixa de aparecer nas listas, mas o histórico mantém-se.
+        <button className="btn btn-primary" onClick={desactivar}>Confirmar</button><button className="btn btn-light" onClick={() => setConfirm(false)}>Cancelar</button></span>}
+    {err && <p role="alert" className="text-sm text-[#a34442]">{err}</p>}
+  </div>
+}
+
+export function ClassAdminBar() {
+  const { isAdmin } = useSession()
+  return isAdmin ? <div className="mb-4 flex justify-end"><Link to="/turmas/nova" className="btn btn-primary"><Plus size={16} /> Nova turma</Link></div> : null
+}
+export function ClassActions({ c }: { c: Klass }) {
+  const { isAdmin } = useSession()
+  return isAdmin && c.id ? <div className="mb-4"><Link to={`/turmas/${c.id}/editar`} className="btn btn-light"><Pencil size={16} /> Editar turma</Link></div> : null
+}
