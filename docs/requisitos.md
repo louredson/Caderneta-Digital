@@ -26,7 +26,7 @@
 | RF12 | O coordenador agenda reuniões de acompanhamento | #13 | Seguinte |
 | RF13 | O sistema gera relatórios por turma | #14 | Seguinte |
 | RF14 | O sistema mostra notificações e lembretes de medidas e reuniões | #15 | Seguinte |
-| RF15 | O administrador gere utilizadores e permissões | #18 | Seguinte |
+| RF15 | O administrador gere utilizadores e permissões | #18 | Seguinte (implementado) |
 
 ## 3. Requisitos não funcionais
 
@@ -63,7 +63,7 @@ A ordem segue as dependências entre funções e o produto mínimo obrigatório 
 | Decisão | Pedido | Justificação |
 |---|---|---|
 | Acrescentado | Pesquisa de alunos por nome ou número (RF04) | O coordenador precisa de encontrar rapidamente um aluno entre muitos |
-| Adiado | Gerir utilizadores e permissões (RF15) | No produto mínimo, os utilizadores são criados pelo script de dados fictícios |
+| Adiado e depois implementado | Gerir utilizadores e permissões (RF15) | Foi planeado fora do produto mínimo, onde os utilizadores vêm do script de dados fictícios; acabou implementado (issue #18) |
 | Adiado | Notificações e lembretes (RF14) | Só fazem sentido depois de existirem medidas e reuniões registadas |
 | Rejeitado | Envio de SMS ou e-mail reais nas notificações | Exige serviços externos e dados pessoais reais, o que contraria o uso de dados fictícios; as notificações ficam dentro da aplicação |
 
