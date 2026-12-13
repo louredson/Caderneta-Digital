@@ -4,8 +4,8 @@ Projecto integrador de Engenharia de Software I (ISPTEC), Lab #02: Scrum, Kanban
 
 | | |
 |---|---|
-| Grupo / turma | [preencher: n.º do grupo] · turma M3 |
-| Membros | Faustino Miguel (n.º 20230749) · Edson Lourenço (n.º [preencher]) · Dorivaldo Pinto (n.º 20232033) |
+| Grupo / turma | Grupo 13 · turma M3 |
+| Membros | Faustino Miguel (n.º 20230749) · Edson Lourenço (n.º 20232243) · Dorivaldo Pinto (n.º 20232033) |
 | Repositório | https://github.com/louredson/Caderneta-Digital |
 | Quadro Kanban (GitHub Projects) | https://github.com/users/louredson/projects/1 |
 | Aplicação publicada (opcional) | Não publicada |
@@ -21,8 +21,8 @@ Aplicação web responsiva (computador e telemóvel) para coordenadores de turno
 | Requisitos, histórias de utilizador e critérios de aceitação | [`docs/requisitos.md`](docs/requisitos.md) e as issues do GitHub |
 | Diagrama de casos de uso | [`casos-de-uso.png`](casos-de-uso.png) |
 | Modelo de dados | [`modelo-de-dados.png`](modelo-de-dados.png) (gerado a partir de `database/schema.sql`) |
-| Protótipo da interface | Por publicar em `docs/prototipo/` |
-| Registo das sprints | [PR #21 — rascunho](https://github.com/louredson/Caderneta-Digital/pull/21) |
+| Protótipo da interface | Não foi produzido um protótipo separado; a interface implementada em `frontend/` (capturas no relatório) cumpre essa função |
+| Registo das sprints | [`sprints/`](sprints/) (`sprint-1.md` a `sprint-5.md`, integrados no PR #21) |
 
 ## Estrutura
 
@@ -138,18 +138,18 @@ Todas em `/api`. Excepto o login, exigem `Authorization: Bearer <token>`.
 
 ### Testes automáticos (reproduzíveis)
 
-| Comando | O que verifica | Resultado desta integração |
+| Comando | O que verifica | Resultado (execução de 13/12/2026) |
 |---|---|---|
-| `cd backend && npm test` | Testes automatizados dos módulos e dos erros da API | A confirmar pela CI deste PR |
-| `cd backend && npm run build` | Compilação TypeScript do backend | A confirmar pela CI deste PR |
-| `cd frontend && npm run lint` | Regras automáticas de acessibilidade no código | A confirmar pela CI deste PR |
-| `cd frontend && npm run build` | Compilação da interface | A confirmar pela CI deste PR |
+| `cd backend && npm test` | Testes automatizados dos módulos e dos erros da API | 10 suites, **110 testes passaram** |
+| `cd backend && npm run build` | Compilação TypeScript do backend | Compilou sem erros |
+| `cd frontend && npm run lint` | Regras automáticas de acessibilidade no código (jsx-a11y) | Sem erros |
+| `cd frontend && npm run build` | Compilação da interface | Compilou (aviso: ficheiro JS acima de 500 kB) |
 
-A integração contínua (`.github/workflows/ci.yml`) corre estes comandos em cada pull request. Este PR ainda não tem resultados da CI confirmados.
+Execução em ambiente limpo (`npm ci`, Node 22) a 13/12/2026, com apoio de IA (ver a declaração no fim). A integração contínua (`.github/workflows/ci.yml`) corre os mesmos comandos em cada pull request e passou nos PRs #24 e #25. Estes testes não substituem os testes manuais abaixo.
 
 ### Teste da API contra a base de dados real
 
-**A executar e registar antes da entrega:** importar `schema.sql` e `seeds.sql` numa instalação MariaDB local, testar login dos três perfis, registo de ocorrência com vários alunos, criação de medida, histórico e respostas de erro. Não foi feita uma execução da base de dados nesta integração.
+**A registar antes da entrega:** importar `schema.sql` e `seeds.sql` numa instalação MariaDB local, testar login dos três perfis, registo de ocorrência com vários alunos, criação de medida, histórico e respostas de erro. O PR #25 corrigiu uma incompatibilidade com MariaDB (`JSON_ARRAYAGG` passou a `GROUP_CONCAT`). Resultado desta execução: [preencher]
 
 ### Casos para executar no navegador
 
@@ -157,14 +157,14 @@ Preencher a coluna «Obtido» ao testar (no computador e no telemóvel).
 
 | Caso | Passos | Resultado esperado | Obtido |
 |---|---|---|---|
-| Login correcto | Entrar com `coordenador@escola.ao` | Abre o painel com o nome do utilizador | [preencher] |
-| Login errado | Palavra-passe errada | Mensagem «E-mail ou palavra-passe incorrectos…» | [preencher] |
-| Sessão exigida | Abrir `/alunos` sem sessão | Redirecciona para o login | [preencher] |
-| Ocorrência com 2 alunos | Nova ocorrência, escolher 2 alunos | Aparece no histórico dos dois alunos | [preencher] |
-| Medida | No detalhe da ocorrência, adicionar medida e marcar como cumprida | O estado muda e fica gravado ao recarregar | [preencher] |
-| Direcção | Entrar com `direcao@escola.ao` | Não vê botões de criar, editar nem alterar estados | [preencher] |
-| Administrador | Criar turma e utilizador | Aparecem nas listas; o novo utilizador consegue entrar | [preencher] |
-| Telemóvel (largura 360 px) | Percorrer painel, alunos e ocorrências | Sem barra de deslocamento horizontal na página; tabelas deslocam-se dentro da própria caixa | [preencher] |
+| Login correcto | Entrar com `coordenador@escola.ao` | Abre o painel com o nome do utilizador | ☐ Passou ☐ Falhou — [preencher] |
+| Login errado | Palavra-passe errada | Mensagem «E-mail ou palavra-passe incorrectos…» | ☐ Passou ☐ Falhou — [preencher] |
+| Sessão exigida | Abrir `/alunos` sem sessão | Redirecciona para o login | ☐ Passou ☐ Falhou — [preencher] |
+| Ocorrência com 2 alunos | Nova ocorrência, escolher 2 alunos | Aparece no histórico dos dois alunos | ☐ Passou ☐ Falhou — [preencher] |
+| Medida | No detalhe da ocorrência, adicionar medida e marcar como cumprida | O estado muda e fica gravado ao recarregar | ☐ Passou ☐ Falhou — [preencher] |
+| Direcção | Entrar com `direcao@escola.ao` | Não vê botões de criar, editar nem alterar estados | ☐ Passou ☐ Falhou — [preencher] |
+| Administrador | Criar turma e utilizador | Aparecem nas listas; o novo utilizador consegue entrar | ☐ Passou ☐ Falhou — [preencher] |
+| Telemóvel (largura 360 px) | Percorrer painel, alunos e ocorrências | Sem barra de deslocamento horizontal na página; tabelas deslocam-se dentro da própria caixa | ☐ Passou ☐ Falhou — [preencher] |
 
 ### Acessibilidade
 
@@ -179,3 +179,5 @@ A confirmar manualmente (marcar quando feito):
 ## Declaração de uso de inteligência artificial
 
 **Ferramenta:** OpenAI ChatGPT/Codex. **Data:** 12/12/2026. **Finalidade nesta integração:** preparar a ligação da pasta local ao repositório, organizar os ficheiros de código num ramo e PR, corrigir referências do README e descrever com transparência o estado dos testes. O código já existia na pasta local antes deste PR; o histórico disponível não identifica quem escreveu ou adaptou cada módulo. O grupo deve confirmar essa autoria, rever o código e registar a contribuição de cada membro. Cada membro tem de conseguir explicar a parte que apresenta na defesa.
+
+**Ferramenta:** Claude (Anthropic). **Data:** 13/12/2026. **Finalidade:** rever o repositório e a documentação, executar os testes automáticos e o build, regenerar o modelo de dados a partir de `docs/modelo-de-dados.dot`, completar `processo.md`, os ficheiros das sprints e este README, e redigir o relatório. O grupo é responsável por rever e verificar este conteúdo e por explicar individualmente o trabalho na defesa.
