@@ -19,7 +19,7 @@ export async function listarOcorrencias(req: Request, res: Response) {
   const [rows] = await pool.query(
     `SELECT o.id, o.data, o.local, o.tipo, o.gravidade, o.estado, o.descricao, o.intervenientes, o.testemunhas,
             (SELECT GROUP_CONCAT(a.nome SEPARATOR ', ') FROM ocorrencia_aluno oa JOIN aluno a ON a.id=oa.aluno_id WHERE oa.ocorrencia_id=o.id) AS alunos,
-            (SELECT JSON_ARRAYAGG(JSON_OBJECT('id', a.id, 'numero', a.numero_processo, 'nome', a.nome, 'turma', t.nome))
+            (SELECT CONCAT('[', GROUP_CONCAT(JSON_OBJECT('id', a.id, 'numero', a.numero_processo, 'nome', a.nome, 'turma', t.nome)), ']')
                FROM ocorrencia_aluno oa JOIN aluno a ON a.id=oa.aluno_id JOIN turma t ON t.id=a.turma_id WHERE oa.ocorrencia_id=o.id) AS alunos_json
        FROM ocorrencia o WHERE ${where.join(' AND ')} ORDER BY o.data DESC, o.id DESC`, args) // `where` só junta condições fixas
   res.json(rows)
