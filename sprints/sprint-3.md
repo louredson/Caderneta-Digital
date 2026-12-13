@@ -37,3 +37,17 @@ O enunciado pede três linhas por membro (o que fiz / o que vou fazer / impedime
 - [ ] Capturas do diário, Revisão e Retrospectiva realmente registados.
 - [ ] Saída de `git log --oneline --graph` correspondente ao período.
 - [ ] Demonstração ao coordenador e retorno, se efectivamente realizados.
+
+## Actualização final (13/12/2026)
+
+Repositório criado a 03/12 (Edson Lourenço). `processo.md` criado a 04/12; PRs #16 (processo) e #17 (diagramas) integrados a 05/12.
+
+## Contribuições e revisões por membro
+
+| Membro | Contribuição (segundo o histórico Git) | Revisão feita |
+|---|---|---|
+| Faustino Miguel | Valores, equipa e objectivo do produto em `processo.md`; diagrama de casos de uso e modelo de dados (PRs #16 e #17) | Nenhuma registada |
+| Edson Lourenço | Repositório e README iniciais; criação de `processo.md`; integração dos PRs #16 e #17 | Aprovações de `louredson` nos PRs #16 e #17, sem texto |
+| Dorivaldo Pinto | Nenhuma registada nesta sprint | Nenhuma registada |
+
+Etiqueta: existe `sprint-3`, mas aponta para o commit de 03/12 (`2c2b6ac`). Deve apontar para o último commit da sprint, `10d1698` (05/12).

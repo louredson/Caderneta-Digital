@@ -37,3 +37,17 @@ O enunciado pede três linhas por membro (o que fiz / o que vou fazer / impedime
 - [ ] Capturas do diário, Revisão e Retrospectiva realmente registados.
 - [ ] Saída de `git log --oneline --graph` correspondente ao período.
 - [ ] Demonstração ao coordenador e retorno, se efectivamente realizados.
+
+## Actualização final (13/12/2026)
+
+PR #19 (requisitos) aberto a 06/12 e integrado a 07/12.
+
+## Contribuições e revisões por membro
+
+| Membro | Contribuição (segundo o histórico Git) | Revisão feita |
+|---|---|---|
+| Faustino Miguel | `docs/requisitos.md` (PR #19) | Nenhuma registada |
+| Edson Lourenço | Nenhuma registada nesta sprint | Aprovação de `louredson` no PR #19, sem texto |
+| Dorivaldo Pinto | Nenhuma registada nesta sprint | Nenhuma registada |
+
+Etiqueta `sprint-4`: deve apontar para `c9877d1` (07/12), o último commit da sprint.

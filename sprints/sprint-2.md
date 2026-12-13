@@ -37,3 +37,11 @@ O enunciado pede três linhas por membro (o que fiz / o que vou fazer / impedime
 - [ ] Capturas do diário, Revisão e Retrospectiva realmente registados.
 - [ ] Saída de `git log --oneline --graph` correspondente ao período.
 - [ ] Demonstração ao coordenador e retorno, se efectivamente realizados.
+
+## Actualização final (13/12/2026)
+
+Sem commits, PRs ou issues neste período: o repositório foi criado a 03/12.
+
+## Contribuições e revisões por membro
+
+Sem contribuições registadas no GitHub nesta sprint. Etiqueta `sprint-2`: não criada, porque não há commit desta sprint para etiquetar.

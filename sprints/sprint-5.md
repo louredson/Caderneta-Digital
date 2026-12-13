@@ -37,3 +37,27 @@ O enunciado pede três linhas por membro (o que fiz / o que vou fazer / impedime
 - [ ] Capturas do diário, Revisão e Retrospectiva realmente registados.
 - [ ] Saída de `git log --oneline --graph` correspondente ao período.
 - [ ] Demonstração ao coordenador e retorno, se efectivamente realizados.
+
+## Actualização final (13/12/2026)
+
+Actualização de 13/12/2026, depois de integrados os PRs #24, #25, #21 e #23.
+
+- **PR #24** (12/12): aplicação completa (API, frontend, schema e seeds fictícios). A CI passou.
+- **PR #25** (13/12): compatibilidade com MariaDB (`GROUP_CONCAT`). A CI passou.
+- **PR #21** (13/12): ficheiros das sprints, auditoria e caminhos dos diagramas. **PR #23** (13/12): ligações dos diagramas em `requisitos.md`.
+- Issues #1 a #10 e #18 implementadas; #11 a #15 não implementadas e ficam em Backlog.
+- Os PRs #24 e #25 foram integrados sem revisão formal de outro membro.
+- No quadro, 11 cartões estavam em «In Progress» com o limite em 3, porque o quadro só foi actualizado no fim.
+- Testes automáticos de 13/12: 110 testes do backend passaram; builds e lint sem erros. Testes manuais: ver README.
+
+## Contribuições e revisões por membro
+
+| Membro | Contribuição (segundo o histórico Git) | Revisão feita |
+|---|---|---|
+| Faustino Miguel | Integração dos PRs #21 e #23 | Nenhuma registada |
+| Edson Lourenço | Ficheiros das sprints e auditoria (PR #21); correcção da configuração do Jest; conta `louredson` publicou a aplicação no PR #24 | Nenhuma registada nos PRs de implementação |
+| Dorivaldo Pinto | README final; integração dos PRs #24 e #25 | Nenhuma registada |
+
+Autoria por módulo: o código existia numa pasta local antes do PR #24 e o histórico não identifica quem escreveu cada parte; o grupo deve confirmá-la. O autor Git `realdolpin` (commit do PR #25) deve ser associado a um membro pelo grupo.
+
+Etiqueta `sprint-5`: criar no último commit da `main` depois de integrar a actualização final.
