@@ -69,5 +69,5 @@ A ordem segue as dependências entre funções e o produto mínimo obrigatório 
 
 ## 7. Diagramas
 
-- Casos de uso: `docs/casos-de-uso.png`
-- Modelo de dados: `docs/modelo-de-dados.png`
+- Casos de uso: `../casos-de-uso.png`
+- Modelo de dados: `../modelo-de-dados.png`
