@@ -9,7 +9,8 @@ export const pool = mysql.createPool({
   database: env.dbName,
   waitForConnections: true,
   connectionLimit: 10,
-  dateStrings: true, // DATE chega ao frontend como 'AAAA-MM-DD', sem deslocamento de fuso
+  dateStrings: true,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined, // DATE chega ao frontend como 'AAAA-MM-DD', sem deslocamento de fuso
 })
 
 export async function testDatabaseConnection() {
