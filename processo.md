@@ -101,3 +101,15 @@ Este acordo descreve como queríamos trabalhar. Na prática, o grupo começou ta
 - A aplicação entrou na `main` num único PR (#24), a partir de uma pasta local.
 
 **Melhorias para a próxima vez:** criar o repositório e o quadro no primeiro dia; mover os cartões no dia em que o trabalho muda de estado; escrever a reunião diária no próprio dia; escrever revisões com comentários concretos; criar a etiqueta `sprint-N` no fim de cada sprint.
+
+
+
+
+## Novo ciclo de melhoria (20/12/2026 – 10/01/2027)
+
+Na sequência da oportunidade dada pelo docente para repetir o ciclo de desenvolvimento aplicando Scrum e Kanban, o grupo inicia um segundo ciclo focado em melhorias no âmbito da Caderneta Digital, mantendo intacto o histórico anterior (`sprints/sprint-1.md` a `sprint-5.md`).
+
+- **Janela:** 20/12/2026 a 10/01/2027 (22 dias reais em 5 sprints: 20–23/12, 24–27/12, 28–31/12, 01–05/01 e 06–10/01).
+- **Registos das novas sprints:** `sprints/ciclo-2/sprint-N.md`.
+- **Quadro Kanban:** novo quadro público no GitHub Projects com as vistas *Lista do produto* e *Sprint actual* e acesso de escrita para `judsonp`.
+- **Regras reforçadas:** registo diário no próprio dia via PR, revisões de código com comentários concretos (`Closes #n`), respeito ao limite de WIP e etiqueta Git no fim de cada sprint.
