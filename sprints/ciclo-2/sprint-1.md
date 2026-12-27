@@ -113,7 +113,9 @@ a #28 para a Sprint 4, para dar continuidade ao trabalho pendente.
 
 - Último commit integrado no período — [94502aa — merge do PR #29](https://github.com/louredson/Caderneta-Digital/commit/94502aa9603c8c8f4d704cb03e00bdb1523f0a15), em 22/12/2026 às 14h31 (UTC+1).
 - Último commit que alterou o ficheiro da Sprint 1 no período — [66dc5ed](https://github.com/louredson/Caderneta-Digital/commit/66dc5ed87caa3968ca969a2f5bca2976c5c19b56), em 21/12/2026.
-- Etiqueta Git do Ciclo 2 — Sem etiqueta local.
+- Etiqueta Git — [ciclo2-sprint-1](https://github.com/louredson/Caderneta-Digital/releases/tag/ciclo2-sprint-1).
+- Commit da etiqueta — `94502aa`.
+- Estado da etiqueta — Criada e publicada no GitHub em 27/12/2026.
 - Data do fecho documental — 27/12/2026.
-- PR do fecho — [Adicionar link depois de abrir]
+- PR do fecho — [#45](https://github.com/louredson/Caderneta-Digital/pull/45)
 
