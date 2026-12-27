@@ -22,8 +22,9 @@ export async function criarMedida(req: Request, res: Response) {
 
   // A medida aplica-se a um aluno que faz parte da ocorrência
   const [lig] = await pool.query<RowDataPacket[]>(
-    'SELECT 1 FROM ocorrencia_aluno WHERE ocorrencia_id=? AND aluno_id=?', [Number(ocorrenciaId), Number(alunoId)])
+    'SELECT o.data FROM ocorrencia o JOIN ocorrencia_aluno oa ON oa.ocorrencia_id=o.id WHERE oa.ocorrencia_id=? AND oa.aluno_id=?', [Number(ocorrenciaId), Number(alunoId)])
   if (!lig[0]) throw new ErroHttp(400, 'Este aluno não está associado a esta ocorrência.')
+  if (prazo && prazo < lig[0].data) throw new ErroHttp(400, 'O prazo não pode ser anterior à data da ocorrência.')
 
   const [r] = await pool.query<ResultSetHeader>(
     'INSERT INTO medida (ocorrencia_id, aluno_id, descricao, prazo, decidida_por) VALUES (?,?,?,?,?)',

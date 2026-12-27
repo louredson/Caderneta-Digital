@@ -41,15 +41,16 @@ export function IncidentStatusControl({ incidentId, status }: { incidentId: stri
 }
 
 /** Formulário para registar uma medida numa ocorrência. */
-export function AddMeasure({ incidentId, students }: { incidentId: string; students: Student[] }) {
+export function AddMeasure({ incidentId, incidentDate, students }: { incidentId: string; incidentDate: string; students: Student[] }) {
   const { canWrite } = useSession(); const { reload } = useData()
-  const [open, setOpen] = useState(false); const [err, setErr] = useState('')
+  const [open, setOpen] = useState(false); const [err, setErr] = useState(''); const [prazo, setPrazo] = useState('')
   if (!canWrite) return null
   if (!open) return <button className="btn btn-light mb-4" onClick={() => setOpen(true)}><Plus size={16} /> Adicionar medida</button>
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErr('')
     const f = new FormData(e.currentTarget)
+    if (prazo && prazo < incidentDate) { setErr('O prazo não pode ser anterior à data da ocorrência.'); return }
     try {
       await api('/medidas', { method: 'POST', json: { ocorrenciaId: numero(incidentId), alunoId: Number(f.get('aluno')), descricao: f.get('descricao'), prazo: f.get('prazo') || null } })
       setOpen(false); await reload()
@@ -60,7 +61,7 @@ export function AddMeasure({ incidentId, students }: { incidentId: string; stude
       <select id="m-aluno" name="aluno" className="field" required>{students.map((s) => <option key={s.id} value={s.dbId}>{s.name}</option>)}</select></div>
     <div className="min-w-56 flex-1"><label htmlFor="m-desc" className="mb-1 block text-sm font-semibold">Medida aplicada</label>
       <input id="m-desc" name="descricao" maxLength={255} className="field" placeholder="Ex.: Advertência escrita" required /></div>
-    <div><label htmlFor="m-prazo" className="mb-1 block text-sm font-semibold">Prazo</label><input id="m-prazo" name="prazo" type="date" className="field" /></div>
+    <div><label htmlFor="m-prazo" className="mb-1 block text-sm font-semibold">Prazo</label><input id="m-prazo" name="prazo" type="date" className="field" min={incidentDate} value={prazo} onChange={e => { const value = e.target.value; setPrazo(value); setErr(value && value < incidentDate ? 'O prazo não pode ser anterior à data da ocorrência.' : '') }} onInvalid={() => setErr('O prazo não pode ser anterior à data da ocorrência.')} aria-describedby="m-prazo-ajuda" /> <p id="m-prazo-ajuda" className="text-xs text-muted-foreground">O prazo deve ser igual ou posterior à data da ocorrência ({incidentDate}).</p></div>
     <button className="btn btn-primary">Guardar medida</button><button type="button" className="btn btn-light" onClick={() => setOpen(false)}>Cancelar</button>
     {err && <p role="alert" className="w-full text-sm text-[#a34442]">{err}</p>}
   </form>
