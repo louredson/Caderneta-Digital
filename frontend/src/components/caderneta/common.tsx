@@ -21,6 +21,31 @@ export function Avatar({name, size='normal'}:{name:string;size?:'normal'|'large'
 export function FormField({label, id, children, error}:{label:string;id:string;children:ReactNode;error?:string}) {return <div><label className="label" htmlFor={id}>{label}</label>{children}{error && <p className="mt-1 text-xs text-[#a34442]" role="alert">{error}</p>}</div>}
 export function EmptyState({title='Nenhum resultado encontrado',description='Experimente alterar os filtros ou a pesquisa.'}:{title?:string;description?:string}) {return <div className="flex flex-col items-center gap-2 px-4 py-12 text-center"><FileSearch className="text-primary" size={24}/><strong>{title}</strong><p className="text-sm text-muted-foreground">{description}</p></div>}
 export function DataTable({headers,children,empty=false,loading=false,error}:{headers:string[];children:ReactNode;empty?:boolean;loading?:boolean;error?:string}) {return <div className="table-wrap">{loading ? <p role="status" className="p-8 text-center text-muted-foreground">A carregar registos...</p> : error ? <div role="alert" className="p-8 text-center text-muted-foreground">Não foi possível apresentar os registos. {error}</div> : <><table className="mobile-table"><thead><tr>{headers.map((h,n)=><th key={n} scope="col">{h||<span className="sr-only">Acções</span>}</th>)}</tr></thead><tbody>{children}</tbody></table>{empty && <EmptyState/>}</>}</div>}
-export function Timeline({items}:{items:{title:string;date:string;description:string}[]}) { return <ol className="flex flex-col">{items.map((item,i)=><li key={i} className="relative flex gap-4 pb-6 last:pb-0"><span className="relative mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary"><span className="size-2 rounded-full bg-primary"/></span><div><p className="font-semibold">{item.title}</p><p className="mt-1 text-xs text-muted-foreground">{item.date}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p></div></li>)}</ol> }
+export function Timeline({ items }: {
+  items: { title: string; date: string; description: string; href?: string }[]
+}) {
+  return (
+    <ol className="flex flex-col">
+      {items.map((item, i) => (
+        <li key={i} className="relative flex gap-4 pb-6 last:pb-0">
+          <span className="relative mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+            <span className="size-2 rounded-full bg-primary"/>
+          </span>
+          <div>
+            {item.href ? (
+              <Link to={item.href} className="font-semibold text-primary underline">
+                {item.title}
+              </Link>
+            ) : (
+              <p className="font-semibold">{item.title}</p>
+            )}
+            <p className="mt-1 text-xs text-muted-foreground">{item.date}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
 export function Pagination({page,total,onPage}:{page:number;total:number;onPage:(p:number)=>void}) { return <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-4 text-xs text-muted-foreground"><span>Página {page} de {Math.max(1,total)}</span><div className="flex gap-2"><button className="btn btn-light !min-h-8 !p-2 disabled:opacity-40" disabled={page<=1} onClick={()=>onPage(page-1)} aria-label="Página anterior"><ChevronLeft size={15}/></button><button className="btn btn-light !min-h-8 !p-2 disabled:opacity-40" disabled={page>=total} onClick={()=>onPage(page+1)} aria-label="Página seguinte"><ChevronRight size={15}/></button></div></div> }
 export function SectionHeading({title,subtitle,to,link='Ver tudo'}:{title:string;subtitle?:string;to?:string;link?:string}) {return <div className="flex items-start justify-between gap-3"><div><h2 className="font-bold text-foreground">{title}</h2>{subtitle && <p className="mt-1 text-xs text-muted-foreground">{subtitle}</p>}</div>{to && <Link to={to} className="inline-flex items-center gap-1 text-xs font-semibold text-primary">{link}<ArrowRight size={14}/></Link>}</div>}
