@@ -28,16 +28,32 @@ describe('POST /api/medidas', () => {
 
   it('regista a medida (201) com o utilizador que a decidiu', async () => {
     coord()
-    mockQuery.mockResolvedValueOnce([[{ 1: 1 }]]).mockResolvedValueOnce([{ insertId: 8 }])
+    mockQuery.mockResolvedValueOnce([[{ data: '2026-12-10' }]]).mockResolvedValueOnce([{ insertId: 8 }])
     const r = await enviar(valida)
     expect(r.status).toBe(201)
     expect(r.body.id).toBe(8)
     expect(mockQuery.mock.calls[2][1]).toEqual([1, 3, 'Conversa com o encarregado', '2026-12-12', 1])
   })
 
+  it('recusa prazo anterior à data da ocorrência (400)', async () => {
+    coord()
+    mockQuery.mockResolvedValueOnce([[{ data: '2026-12-25' }]])
+    const r = await enviar({ ...valida, prazo: '2005-04-03' })
+    expect(r.status).toBe(400)
+    expect(r.body.message).toMatch(/anterior à data da ocorrência/)
+    expect(mockQuery).toHaveBeenCalledTimes(2)
+  })
+
+  it('aceita prazo no próprio dia da ocorrência', async () => {
+    coord()
+    mockQuery.mockResolvedValueOnce([[{ data: '2026-12-12' }]]).mockResolvedValueOnce([{ insertId: 10 }])
+    const r = await enviar(valida)
+    expect(r.status).toBe(201)
+  })
+
   it('aceita uma medida sem prazo', async () => {
     coord()
-    mockQuery.mockResolvedValueOnce([[{ 1: 1 }]]).mockResolvedValueOnce([{ insertId: 9 }])
+    mockQuery.mockResolvedValueOnce([[{ data: '2026-12-10' }]]).mockResolvedValueOnce([{ insertId: 9 }])
     const r = await enviar({ ...valida, prazo: '' })
     expect(r.status).toBe(201)
   })
