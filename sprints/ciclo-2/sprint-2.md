@@ -95,6 +95,6 @@ A partir dessas falhas foram abertas as issues #34, #32 e #31, com os respectivo
 
 - Último commit integrado no período — [4474bed — merge do PR #47](https://github.com/louredson/Caderneta-Digital/commit/4474bed2815a2c7eb68a8cf352c2143c80b10baa), em 27/12/2026 às 22h02 (UTC+1).
 - Último commit que alterou o ficheiro da Sprint 2 no período — Sem commit identificado entre 24/12/2026 e 27/12/2026. O ficheiro foi criado em 28/12/2026.
-- Etiqueta Git da Sprint 2 — Sem etiqueta local.
+- Etiqueta Git da Sprint 2 — [ciclo2-sprint-2](https://github.com/louredson/Caderneta-Digital/tree/ciclo2-sprint-2), publicada no commit [ec44921](https://github.com/louredson/Caderneta-Digital/commit/ec449212b59f5d2f8de6324d3d8a331c21148044).
 - Data do fecho documental — 28/12/2026.
-- PR do fecho — [Adicionar link depois de abrir]
+- PR do fecho — [#48](https://github.com/louredson/Caderneta-Digital/pull/48), integrado em 28/12/2026 às 22h50 (UTC+1).
