@@ -22,14 +22,14 @@ Dar continuidade às funcionalidades previstas para a Sprint 3 e corrigir os pro
 | #27 — Carregamento do login | Edson | Dorivaldo | Por preencher | Confirmar se a melhoria ainda é necessária. |
 | #36 — Rever os dados fictícios publicados | Dorivaldo | Faustino | Por preencher | Confirmar os dados de exemplo. |
 
-Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quadro. O plano PDF também propõe a #37 e a #38 para a Sprint 3. No quadro, a #37 está na Sprint 2 e a #38 na Sprint 4. A equipa deve confirmar o destino de ambas.
+Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quadro. O plano PDF também propõe a #37 e a #38 para a Sprint 3. No quadro, a #37 está na Sprint 2 e a #38 na Sprint 4.
 
 ## 4. Reuniões diárias (Daily)
 
 ### 28/12/2026
 
 - **Faustino:** Implementei a #11. Testei o registo de um encarregado, a associação a dois alunos e a apresentação nas fichas. Executei os testes automáticos, a compilação e o lint do frontend. Abri o PR #50 e fiz o merge após aprovação.
-- **Edson:** Por preencher.
+- **Edson:** Reviu e aprovou o PR #50 da #11.
 - **Dorivaldo:** Por preencher.
 
 ### 29/12/2026
@@ -55,7 +55,7 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 | Membro | Trabalho registado | Issue | Evidência |
 |---|---|---|---|
 | Faustino | Implementei e testei a #11. Abri o PR e fiz o merge após aprovação. | #11 | [Commit ff15365](https://github.com/louredson/Caderneta-Digital/commit/ff153655cb678cdb942b764eeb1915f1b4ae6835) · [PR #50](https://github.com/louredson/Caderneta-Digital/pull/50) |
-| Edson | Por preencher | — | — |
+| Edson | Reviu e aprovou o PR #50 da #11. | #11 | [PR #50](https://github.com/louredson/Caderneta-Digital/pull/50) |
 | Dorivaldo | Por preencher | — | — |
 
 ## 6. Revisões dos PRs
