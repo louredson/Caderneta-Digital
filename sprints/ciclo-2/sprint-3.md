@@ -1,0 +1,93 @@
+# Sprint 3 — Ciclo 2 (28/12/2026 a 31/12/2026)
+
+## 1. Identificação
+
+- Product Owner — Faustino Miguel
+- Scrum Master — Edson Lourenço
+- Equipa de desenvolvimento — Faustino Miguel, Edson Lourenço e Dorivaldo Pinto
+
+## 2. Objectivo da Sprint
+
+Dar continuidade às funcionalidades previstas para a Sprint 3 e corrigir os problemas de validação e apresentação identificados na avaliação do sistema.
+
+## 3. Planeamento das tarefas
+
+| Tarefa | Responsável previsto | Revisor previsto | Resultado na Sprint 3 | Justificação e destino |
+|---|---|---|---|---|
+| #11 — Registar e associar encarregados de educação | Faustino | Edson | Concluída | Registo e associação testados localmente. Correção integrada no PR [#50](https://github.com/louredson/Caderneta-Digital/pull/50). |
+| #12 — Registar contactos com encarregados | Faustino | Edson | Por preencher | Trabalhar após a #11. |
+| #35 — Mensagens de validação dos formulários em português | Faustino | Edson | Por preencher | Confirmar com testes os formulários abrangidos. |
+| #13 — Agendar reuniões | Edson | Dorivaldo | Por preencher | Por confirmar no fecho. |
+| #33 — Avisar sobre datas futuras no primeiro passo da ocorrência | Edson | Dorivaldo | Por preencher | Confirmar o bloqueio e as mensagens. |
+| #27 — Carregamento do login | Edson | Dorivaldo | Por preencher | Confirmar se a melhoria ainda é necessária. |
+| #36 — Rever os dados fictícios publicados | Dorivaldo | Faustino | Por preencher | Confirmar os dados de exemplo. |
+
+Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quadro. O plano PDF também propõe a #37 e a #38 para a Sprint 3. No quadro, a #37 está na Sprint 2 e a #38 na Sprint 4. A equipa deve confirmar o destino de ambas.
+
+## 4. Reuniões diárias (Daily)
+
+### 28/12/2026
+
+- **Faustino:** Implementei a #11. Testei o registo de um encarregado, a associação a dois alunos e a apresentação nas fichas. Executei os testes automáticos, a compilação e o lint do frontend. Abri o PR #50 e fiz o merge após aprovação.
+- **Edson:** Por preencher.
+- **Dorivaldo:** Por preencher.
+
+### 29/12/2026
+
+- **Faustino:** Por preencher.
+- **Edson:** Por preencher.
+- **Dorivaldo:** Por preencher.
+
+### 30/12/2026
+
+- **Faustino:** Por preencher.
+- **Edson:** Por preencher.
+- **Dorivaldo:** Por preencher.
+
+### 31/12/2026
+
+- **Faustino:** Por preencher.
+- **Edson:** Por preencher.
+- **Dorivaldo:** Por preencher.
+
+## 5. Contribuições individuais
+
+| Membro | Trabalho registado | Issue | Evidência |
+|---|---|---|---|
+| Faustino | Implementei e testei a #11. Abri o PR e fiz o merge após aprovação. | #11 | [Commit ff15365](https://github.com/louredson/Caderneta-Digital/commit/ff153655cb678cdb942b764eeb1915f1b4ae6835) · [PR #50](https://github.com/louredson/Caderneta-Digital/pull/50) |
+| Edson | Por preencher | — | — |
+| Dorivaldo | Por preencher | — | — |
+
+## 6. Revisões dos PRs
+
+| Revisor | Autor | PR | Resultado |
+|---|---|---|---|
+| Edson (@louredson) | Faustino | [#50](https://github.com/louredson/Caderneta-Digital/pull/50) | Aprovado em 28/12/2026. Fiz o merge após a aprovação. |
+
+## 7. Revisão da Sprint
+
+- Concluído e integrado até 28/12/2026 — #11, através do PR [#50](https://github.com/louredson/Caderneta-Digital/pull/50).
+- Não concluído — Registar as issues, a justificação e a sprint de destino.
+- Demonstração — Por preencher.
+- Retorno do coordenador — Por preencher.
+
+## 8. Medidas de fluxo
+
+- WIP máximo — Por preencher. O limite acordado é de 3 issues em «Em curso».
+- Issues concluídas — 1 confirmada até 28/12/2026: #11.
+- Issue mais antiga em curso — Por preencher.
+- Tempo de ciclo de três issues — Por preencher com as datas reais de início e conclusão.
+
+## 9. Retrospectiva
+
+- Correu bem — Por preencher.
+- Correu mal — Por preencher.
+- Melhorar na próxima sprint — Por preencher.
+
+## 10. Fecho
+
+- Último commit integrado no período — Por preencher.
+- Último commit que alterou o ficheiro da Sprint 3 no período — Por preencher.
+- Etiqueta Git da Sprint 3 — Por preencher.
+- Data do fecho documental — Por preencher.
+- PR do fecho — Por preencher.
