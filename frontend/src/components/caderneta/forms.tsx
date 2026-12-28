@@ -16,7 +16,7 @@ export function EditStudent({ students }: { students: Student[] }) {
     const f = new FormData(e.currentTarget)
     try {
       await api(`/alunos/${s!.dbId}`, { method: 'PATCH', json: {
-        nome: f.get('name'), turmaId: classes.find((c) => c.name === f.get('class'))?.id, encarregado: { nome: f.get('guardian'), telefone: f.get('phone') } } })
+        nome: f.get('name'), turmaId: classes.find((c) => c.name === f.get('class'))?.id, encarregado: f.get('guardian') !== (s!.guardian === '—' ? '' : s!.guardian) || f.get('phone') !== (s!.phone === '—' ? '' : s!.phone) ? { nome: f.get('guardian'), telefone: f.get('phone') } : undefined } })
       await reload(); nav(`/alunos/${s!.id}`)
     } catch (e2) { setErr(msg(e2)) }
   }

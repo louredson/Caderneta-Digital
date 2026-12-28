@@ -46,13 +46,15 @@ async function exigirTurma(turmaId: unknown) {
   if (!t[0]) throw new ErroHttp(400, 'A turma escolhida não existe.')
 }
 
-interface Encarregado { nome: string; telefone: string | null }
+interface Encarregado { nome: string; telefone: string | null; parentesco: string | null }
 function lerEncarregado(valor: unknown): Encarregado | null {
-  const e = valor as { nome?: unknown; telefone?: unknown } | undefined
+  const e = valor as { nome?: unknown; telefone?: unknown; parentesco?: unknown } | undefined
   if (!e || !texto(e.nome)) return null
   const telefone = texto(e.telefone)
   if (telefone.length > 25) throw new ErroHttp(400, 'O telefone do encarregado é demasiado longo (máximo 25 caracteres).')
-  return { nome: exigirTexto(e.nome, 'O nome do encarregado é demasiado longo (máximo 120 caracteres).', 120), telefone: telefone || null }
+  const parentesco = texto(e.parentesco)
+  if (parentesco.length > 30) throw new ErroHttp(400, 'O parentesco deve ter até 30 caracteres.')
+  return { nome: exigirTexto(e.nome, 'O nome do encarregado é demasiado longo (máximo 120 caracteres).', 120), telefone: telefone || null, parentesco: parentesco || null }
 }
 
 const MSG_NOME = 'Indique o nome completo do aluno (entre 3 e 120 caracteres).'
@@ -87,7 +89,7 @@ export async function criarAluno(req: Request, res: Response) {
 
 async function ligarEncarregado(conn: PoolConnection, alunoId: number, enc: Encarregado) {
   const [e] = await conn.query<ResultSetHeader>('INSERT INTO encarregado (nome, telefone) VALUES (?,?)', [enc.nome, enc.telefone])
-  await conn.query('INSERT INTO aluno_encarregado (aluno_id, encarregado_id) VALUES (?,?)', [alunoId, e.insertId])
+  await conn.query('INSERT INTO aluno_encarregado (aluno_id, encarregado_id, parentesco) VALUES (?,?,?)', [alunoId, e.insertId, enc.parentesco])
 }
 
 export async function actualizarAluno(req: Request, res: Response) {
@@ -108,7 +110,12 @@ export async function actualizarAluno(req: Request, res: Response) {
     if (sets.length) await conn.query(`UPDATE aluno SET ${sets.join(', ')} WHERE id=?`, [...args, id])
     if (enc) {
       const [lig] = await conn.query<RowDataPacket[]>('SELECT encarregado_id FROM aluno_encarregado WHERE aluno_id=? LIMIT 1', [id])
-      if (lig[0]) await conn.query('UPDATE encarregado SET nome=?, telefone=? WHERE id=?', [enc.nome, enc.telefone, lig[0].encarregado_id])
+      if (lig[0]) {
+        const [contagem] = await conn.query<RowDataPacket[]>('SELECT COUNT(*) AS total FROM aluno_encarregado WHERE encarregado_id=?', [lig[0].encarregado_id])
+        if (Number(contagem[0]?.total) > 1) throw new ErroHttp(409, 'Este encarregado está associado a outros alunos. Os dados partilhados não foram alterados.')
+        await conn.query('UPDATE encarregado SET nome=?, telefone=? WHERE id=?', [enc.nome, enc.telefone, lig[0].encarregado_id])
+        if (enc.parentesco) await conn.query('UPDATE aluno_encarregado SET parentesco=? WHERE aluno_id=? AND encarregado_id=?', [enc.parentesco, id, lig[0].encarregado_id])
+      }
       else await ligarEncarregado(conn, id, enc)
     }
   })

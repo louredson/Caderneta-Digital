@@ -65,7 +65,7 @@ function Shell({ user }: { user: SessionUser }) {
 
   const addStudent = async (s: Student) => {
     const turmaId = classes.find((c) => c.name === s.className)?.id
-    await api('/alunos', { method: 'POST', json: { nome: s.name, turmaId, encarregado: { nome: s.guardian, telefone: s.phone } } })
+    await api('/alunos', { method: 'POST', json: { nome: s.name, turmaId, encarregado: { nome: s.guardian, telefone: s.phone, parentesco: s.guardianRelation } } })
     await reload()
   }
   const addIncident = async (i: Incident) => {
