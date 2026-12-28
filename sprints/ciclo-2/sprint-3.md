@@ -17,7 +17,7 @@ Dar continuidade às funcionalidades previstas para a Sprint 3 e corrigir os pro
 | #11 — Registar e associar encarregados de educação | Faustino | Edson | Concluída | Registo e associação testados localmente. Correção integrada no PR [#50](https://github.com/louredson/Caderneta-Digital/pull/50). |
 | #12 — Registar contactos com encarregados | Faustino | Edson | Por preencher | Trabalhar após a #11. |
 | #35 — Mensagens de validação dos formulários em português | Faustino | Edson | Por preencher | Confirmar com testes os formulários abrangidos. |
-| #13 — Agendar reuniões | Edson | Dorivaldo | Por preencher | Por confirmar no fecho. |
+| #13 — Agendar reuniões | Edson | Dorivaldo | Concluída | Agendamento, lista e marcação como realizada testados. PR [#52](https://github.com/louredson/Caderneta-Digital/pull/52) integrado em 29/12/2026. |
 | #33 — Avisar sobre datas futuras no primeiro passo da ocorrência | Edson | Dorivaldo | Por preencher | Confirmar o bloqueio e as mensagens. |
 | #27 — Carregamento do login | Edson | Dorivaldo | Por preencher | Confirmar se a melhoria ainda é necessária. |
 | #36 — Rever os dados fictícios publicados | Dorivaldo | Faustino | Por preencher | Confirmar os dados de exemplo. |
@@ -34,8 +34,8 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 
 ### 29/12/2026
 
-- **Faustino:** Por preencher.
-- **Edson:** Por preencher.
+- **Faustino:** Aprovei o PR #52 da #13.
+- **Edson:** Implementei e testei o agendamento de reuniões na #13. Abri o PR #52 e fiz o merge após a aprovação.
 - **Dorivaldo:** Por preencher.
 
 ### 30/12/2026
@@ -56,6 +56,8 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 |---|---|---|---|
 | Faustino | Implementei e testei a #11. Abri o PR e fiz o merge após aprovação. | #11 | [Commit ff15365](https://github.com/louredson/Caderneta-Digital/commit/ff153655cb678cdb942b764eeb1915f1b4ae6835) · [PR #50](https://github.com/louredson/Caderneta-Digital/pull/50) |
 | Edson | Reviu e aprovou o PR #50 da #11. | #11 | [PR #50](https://github.com/louredson/Caderneta-Digital/pull/50) |
+| Edson | Implementei e testei a #13. Abri o PR e fiz o merge após aprovação. | #13 | [PR #52](https://github.com/louredson/Caderneta-Digital/pull/52) |
+| Faustino | Aprovei o PR #52. | #13 | [PR #52](https://github.com/louredson/Caderneta-Digital/pull/52) |
 | Dorivaldo | Por preencher | — | — |
 
 ## 6. Revisões dos PRs
@@ -63,10 +65,11 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 | Revisor | Autor | PR | Resultado |
 |---|---|---|---|
 | Edson (@louredson) | Faustino | [#50](https://github.com/louredson/Caderneta-Digital/pull/50) | Aprovado em 28/12/2026. Fiz o merge após a aprovação. |
+| Faustino | Edson | [#52](https://github.com/louredson/Caderneta-Digital/pull/52) | Aprovei em 29/12/2026. Edson fez o merge. |
 
 ## 7. Revisão da Sprint
 
-- Concluído e integrado até 28/12/2026 — #11, através do PR [#50](https://github.com/louredson/Caderneta-Digital/pull/50).
+- Concluído e integrado até 29/12/2026 — #11 ([PR #50](https://github.com/louredson/Caderneta-Digital/pull/50)) e #13 ([PR #52](https://github.com/louredson/Caderneta-Digital/pull/52)).
 - Não concluído — Registar as issues, a justificação e a sprint de destino.
 - Demonstração — Por preencher.
 - Retorno do coordenador — Por preencher.
@@ -74,7 +77,7 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 ## 8. Medidas de fluxo
 
 - WIP máximo — Por preencher. O limite acordado é de 3 issues em «Em curso».
-- Issues concluídas — 1 confirmada até 28/12/2026: #11.
+- Issues concluídas — 2 confirmadas até 29/12/2026: #11 e #13.
 - Issue mais antiga em curso — Por preencher.
 - Tempo de ciclo de três issues — Por preencher com as datas reais de início e conclusão.
 
