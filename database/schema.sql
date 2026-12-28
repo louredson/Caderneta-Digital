@@ -11,7 +11,7 @@ CREATE DATABASE IF NOT EXISTS caderneta_digital CHARACTER SET utf8mb4 COLLATE ut
 USE caderneta_digital;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS medida, ocorrencia_aluno, ocorrencia, aluno_encarregado, encarregado,
+DROP TABLE IF EXISTS reuniao, medida, ocorrencia_aluno, ocorrencia, aluno_encarregado, encarregado,
   aluno, turma, classe, turno, curso, utilizador;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -93,4 +93,13 @@ CREATE TABLE medida (
   FOREIGN KEY (aluno_id) REFERENCES aluno(id),
   FOREIGN KEY (decidida_por) REFERENCES utilizador(id),
   INDEX idx_medida_estado (estado)
+);
+
+CREATE TABLE reuniao (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  data DATE NOT NULL,
+  hora TIME NOT NULL,
+  participantes VARCHAR(1000) NOT NULL,
+  realizada BOOLEAN NOT NULL DEFAULT FALSE,
+  INDEX idx_reuniao_data (data, hora)
 );

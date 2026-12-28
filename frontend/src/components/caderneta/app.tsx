@@ -5,6 +5,7 @@ import { Dashboard } from './dashboard'
 import { StudentsPage, StudentDetail, NewStudent, ClassesPage, ClassDetail } from './people-pages'
 import { IncidentsPage, IncidentDetail, MeasuresPage, NewIncident } from './incident-pages'
 import { UsersPage, Login } from './account-pages'
+import { MeetingsPage } from './meeting-page'
 import { ClassForm, EditStudent } from './forms'
 import { EmptyState } from './common'
 import type { Incident, Klass, Measure, Student } from '@/lib/tipos'
@@ -94,6 +95,7 @@ function Shell({ user }: { user: SessionUser }) {
       <Route path="/ocorrencias/nova" element={<NewIncident students={students} onAdd={addIncident} />} />
       <Route path="/ocorrencias/:id" element={<IncidentDetail incidents={incidents} students={allStudents} measures={measures} />} />
       <Route path="/medidas" element={<MeasuresPage measures={measures} />} />
+      <Route path="/reunioes" element={<MeetingsPage />} />
       <Route path="/utilizadores" element={user.perfil === 'administrador' ? <UsersPage /> : <EmptyState title="Página indisponível" description="A gestão de utilizadores só está disponível para o administrador." />} />
       <Route path="*" element={<EmptyState title="Página não encontrada" />} />
     </Routes>
