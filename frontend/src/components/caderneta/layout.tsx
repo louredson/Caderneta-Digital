@@ -5,9 +5,9 @@ import { Avatar } from './common'
 import { useSession } from '@/lib/session'
 import type { ReactNode } from 'react'
 
-const navigation = [ {label:'Painel',to:'/',icon:LayoutDashboard}, {label:'Alunos',to:'/alunos',icon:GraduationCap}, {label:'Turmas',to:'/turmas',icon:Users}, {label:'Ocorrências',to:'/ocorrencias',icon:ClipboardList}, {label:'Medidas',to:'/medidas',icon:ShieldCheck}, {label:'Utilizadores',to:'/utilizadores',icon:UserRound} ]
+const navigation = [ {label:'Painel',to:'/',icon:LayoutDashboard}, {label:'Alunos',to:'/alunos',icon:GraduationCap}, {label:'Turmas',to:'/turmas',icon:Users}, {label:'Ocorrências',to:'/ocorrencias',icon:ClipboardList}, {label:'Medidas',to:'/medidas',icon:ShieldCheck}, {label:'Reuniões',to:'/reunioes',icon:ClipboardList}, {label:'Utilizadores',to:'/utilizadores',icon:UserRound} ]
 export function Logo(){return <Link to="/" className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white"><BookOpenCheck size={21}/></span><span><span className="block text-[15px] font-bold tracking-tight text-foreground">Caderneta Digital</span><span className="block text-[10px] font-medium tracking-wide text-muted-foreground">COORDENAÇÃO DE TURNO</span></span></Link>}
-const titulos: Record<string,string> = { '': 'Painel', alunos: 'Alunos', turmas: 'Turmas', ocorrencias: 'Ocorrências', medidas: 'Medidas', utilizadores: 'Utilizadores' }
+const titulos: Record<string,string> = { '': 'Painel', alunos: 'Alunos', turmas: 'Turmas', ocorrencias: 'Ocorrências', medidas: 'Medidas', reunioes: 'Reuniões', utilizadores: 'Utilizadores' }
 export function Layout({children,role,userName}:{children:ReactNode;role:string;userName:string}) { const {logout}=useSession(); const [menu,setMenu]=useState(false); const [more,setMore]=useState(false); const [search,setSearch]=useState(''); const navigate=useNavigate(); const {pathname}=useLocation();
   // Cada página tem o seu título no separador (WCAG 2.4.2)
   useEffect(()=>{document.title=`${titulos[pathname.split('/')[1]??'']??'Caderneta Digital'} · Caderneta Digital`;setMenu(false);setMore(false)},[pathname])
