@@ -24,6 +24,14 @@ describe('POST /api/ocorrencias: validação', () => {
     expect(mockConn.query).not.toHaveBeenCalled()
   })
 
+  it('explica em português como corrigir uma data futura', async () => {
+    coord()
+    const r = await enviar({ ...valida, data: '2999-01-01' })
+    expect(r.status).toBe(400)
+    expect(r.body.message).toBe('A data da ocorrência não pode ser futura. Escolha hoje ou uma data anterior.')
+    expect(mockConn.query).not.toHaveBeenCalled()
+  })
+
   it('rejeita alunos que não existem ou estão desactivados (400)', async () => {
     coord()
     mockQuery.mockResolvedValueOnce([[{ id: 1 }]]) // só encontrou 1 dos 2

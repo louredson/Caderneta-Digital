@@ -38,7 +38,7 @@ export async function criarOcorrencia(req: Request, res: Response) {
   const { data, local, tipo, gravidade, descricao, intervenientes, testemunhas, alunos } = req.body ?? {}
 
   if (!ehDataValida(data)) throw new ErroHttp(400, 'Indique uma data válida no formato AAAA-MM-DD.')
-  if (data > hojeEmLuanda()) throw new ErroHttp(400, 'A data da ocorrência não pode ser futura.')
+  if (data > hojeEmLuanda()) throw new ErroHttp(400, 'A data da ocorrência não pode ser futura. Escolha hoje ou uma data anterior.')
   const localLimpo = exigirTexto(local, 'Indique o local (até 100 caracteres).', 100)
   const tipoLimpo = exigirTexto(tipo, 'Indique o tipo de ocorrência (até 100 caracteres).', 100)
   const descricaoLimpa = exigirTexto(descricao, 'Indique a descrição da ocorrência.', 20000)
