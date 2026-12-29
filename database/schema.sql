@@ -11,7 +11,7 @@ CREATE DATABASE IF NOT EXISTS caderneta_digital CHARACTER SET utf8mb4 COLLATE ut
 USE caderneta_digital;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS reuniao, medida, ocorrencia_aluno, ocorrencia, aluno_encarregado, encarregado,
+DROP TABLE IF EXISTS contacto_encarregado, reuniao, medida, ocorrencia_aluno, ocorrencia, aluno_encarregado, encarregado,
   aluno, turma, classe, turno, curso, utilizador;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -73,6 +73,15 @@ CREATE TABLE ocorrencia (
   INDEX idx_oc_data (data), INDEX idx_oc_estado (estado)
 );
 
+CREATE TABLE contacto_encarregado (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ocorrencia_id INT NOT NULL,
+  data DATE NOT NULL,
+  meio ENUM('Telefone','Presencial') NOT NULL,
+  resumo VARCHAR(2000) NOT NULL,
+  FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencia(id) ON DELETE CASCADE,
+  INDEX idx_contacto_ocorrencia_data (ocorrencia_id, data)
+);
 -- Uma ocorrência pode envolver vários alunos (relação N:N).
 CREATE TABLE ocorrencia_aluno (
   ocorrencia_id INT NOT NULL, aluno_id INT NOT NULL,
