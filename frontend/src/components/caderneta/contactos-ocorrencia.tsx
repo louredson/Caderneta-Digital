@@ -19,6 +19,7 @@ export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<'data'|'resumo',string>>>({})
   const [notice, setNotice] = useState('')
   const [form, setForm] = useState({ data: hoje(), meio: 'Telefone', resumo: '' })
   const caminho = '/ocorrencias/' + ocorrenciaId + '/contactos'
@@ -36,10 +37,12 @@ export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) 
   async function guardar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setError(''); setNotice('')
-    if (!form.data || form.data > hoje() || !form.resumo.trim()) {
-      setError('Indique uma data não futura e o resumo do contacto.')
-      return
-    }
+    const nextErrors: typeof fieldErrors = {}
+    if (!form.data) nextErrors.data = 'Indique a data do contacto.'
+    else if (form.data > hoje()) nextErrors.data = 'Escolha hoje ou uma data anterior para o contacto.'
+    if (!form.resumo.trim()) nextErrors.resumo = 'Escreva um resumo do contacto.'
+    setFieldErrors(nextErrors)
+    if (Object.keys(nextErrors).length) return
     setSaving(true)
     try {
       await api(caminho, { method: 'POST', json: form })
@@ -62,9 +65,9 @@ export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) 
           <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{c.resumo}</p>
         </li>)}
       </ul> : !error && <p className="mt-4 text-sm text-muted-foreground">Sem contactos registados para esta ocorrência.</p>}
-    {canWrite && <form onSubmit={guardar} className="mt-5 grid gap-3 border-t border-border pt-4">
+    {canWrite && <form noValidate onSubmit={guardar} className="mt-5 grid gap-3 border-t border-border pt-4">
       <h3 className="font-semibold">Registar contacto</h3>
-      <FormField id="contacto-data" label="Data do contacto">
+      <FormField id="contacto-data" label="Data do contacto" error={fieldErrors.data}>
         <input id="contacto-data" className="field" type="date" required max={hoje()} value={form.data}
           onChange={e => setForm({ ...form, data: e.target.value })} />
       </FormField>
@@ -74,7 +77,7 @@ export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) 
           <option>Telefone</option><option>Presencial</option>
         </select>
       </FormField>
-      <FormField id="contacto-resumo" label="Resumo do contacto">
+      <FormField id="contacto-resumo" label="Resumo do contacto" error={fieldErrors.resumo}>
         <textarea id="contacto-resumo" className="field" required maxLength={2000} value={form.resumo}
           onChange={e => setForm({ ...form, resumo: e.target.value })} />
       </FormField>

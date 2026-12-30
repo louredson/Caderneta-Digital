@@ -1,7 +1,7 @@
 import { ArrowRight, ChevronLeft, ChevronRight, ClipboardList, FileSearch, GraduationCap, Plus, ShieldCheck, UserRound, UsersRound } from 'lucide-react'
 import { Link } from 'react-router'
 import { useSession } from '@/lib/session'
-import type { ReactNode } from 'react'
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react'
 
 export function PageHeader({ eyebrow='VISÃO GERAL', title, description, action, to }: {eyebrow?:string; title:string; description:string; action?:string; to?:string}) {
   const { canWrite } = useSession()
@@ -18,7 +18,22 @@ export function PageHighlights({items}:{items:{label:string;value:number;caption
 }
 export function StatusBadge({ status }: {status:string}) { const cls = ['Resolvida','Cumprida','Activo'].includes(status) ? 'badge-green' : ['Nova','Pendente','Leve'].includes(status) ? 'badge-blue' : ['Em curso','Grave'].includes(status) ? 'badge-amber' : ['Muito grave','Incumprida'].includes(status) ? 'badge-red' : 'badge-neutral'; return <span className={`badge ${cls}`}><span aria-hidden="true">●</span>{status}</span> }
 export function Avatar({name, size='normal'}:{name:string;size?:'normal'|'large'}) { return <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-[#e4f3f7] font-bold text-[#297994] ${size === 'large' ? 'size-16 text-xl' : 'size-9 text-xs'}`}>{name.split(' ').slice(0,2).map(x=>x[0]).join('')}</span> }
-export function FormField({label, id, children, error}:{label:string;id:string;children:ReactNode;error?:string}) {return <div><label className="label" htmlFor={id}>{label}</label>{children}{error && <p className="mt-1 text-xs text-[#a34442]" role="alert">{error}</p>}</div>}
+function describeError(children: ReactNode, errorId: string): ReactNode {
+  return Children.map(children, child => {
+    if (!isValidElement(child)) return child
+    if (typeof child.type === 'string' && ['input', 'select', 'textarea'].includes(child.type)) {
+      const field = child as ReactElement<{ 'aria-describedby'?: string; 'aria-invalid'?: boolean }>
+      const describedBy = field.props['aria-describedby']
+      return cloneElement(field, {
+        'aria-invalid': true,
+        'aria-describedby': [describedBy, errorId].filter(Boolean).join(' '),
+      })
+    }
+    return child
+  })
+}
+
+export function FormField({label, id, children, error}:{label:string;id:string;children:ReactNode;error?:string}) {return <div><label className="label" htmlFor={id}>{label}</label>{error ? describeError(children, `${id}-error`) : children}{error && <p id={`${id}-error`} className="mt-1 text-xs text-[#a34442]" role="alert" aria-live="assertive">{error}</p>}</div>}
 export function EmptyState({title='Nenhum resultado encontrado',description='Experimente alterar os filtros ou a pesquisa.'}:{title?:string;description?:string}) {return <div className="flex flex-col items-center gap-2 px-4 py-12 text-center"><FileSearch className="text-primary" size={24}/><strong>{title}</strong><p className="text-sm text-muted-foreground">{description}</p></div>}
 export function DataTable({headers,children,empty=false,loading=false,error}:{headers:string[];children:ReactNode;empty?:boolean;loading?:boolean;error?:string}) {return <div className="table-wrap">{loading ? <p role="status" className="p-8 text-center text-muted-foreground">A carregar registos...</p> : error ? <div role="alert" className="p-8 text-center text-muted-foreground">Não foi possível apresentar os registos. {error}</div> : <><table className="mobile-table"><thead><tr>{headers.map((h,n)=><th key={n} scope="col">{h||<span className="sr-only">Acções</span>}</th>)}</tr></thead><tbody>{children}</tbody></table>{empty && <EmptyState/>}</>}</div>}
 export function Timeline({ items }: {

@@ -15,6 +15,7 @@ export function MeetingsPage() {
   const [reunioes, setReunioes] = useState<Reuniao[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<'data'|'hora'|'participantes',string>>>({})
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({ data: '', hora: '', participantes: '' })
@@ -30,14 +31,13 @@ export function MeetingsPage() {
 
   async function guardar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!form.data || !form.hora || !form.participantes.trim()) {
-      setError('Preencha a data, a hora e os participantes.')
-      return
-    }
-    if ((form.data + 'T' + form.hora) < agoraEmLuanda()) {
-      setError('Escolha uma data e hora futuras para agendar a reunião.')
-      return
-    }
+    const nextErrors: typeof fieldErrors = {}
+    if (!form.data) nextErrors.data = 'Indique a data da reunião.'
+    if (!form.hora) nextErrors.hora = 'Indique a hora da reunião.'
+    if (!form.participantes.trim()) nextErrors.participantes = 'Indique quem vai participar na reunião.'
+    if (form.data && form.hora && (form.data + 'T' + form.hora) < agoraEmLuanda()) nextErrors.data = 'Escolha uma data e hora futuras para a reunião.'
+    setFieldErrors(nextErrors)
+    if (Object.keys(nextErrors).length) return
     setSaving(true); setError(''); setNotice('')
     try {
       await api('/reunioes', { method: 'POST', json: form })
@@ -77,10 +77,10 @@ export function MeetingsPage() {
     {notice && <p role="status" className="mb-4 text-sm text-primary">{notice}</p>}
     {canWrite && <section className="card mb-5 p-5">
       <h2 className="font-bold">Agendar reunião</h2>
-      <form onSubmit={guardar} className="mt-4 grid gap-4 sm:grid-cols-2">
-        <FormField label="Data" id="reuniao-data"><input className="field" id="reuniao-data" type="date" required value={form.data} onChange={e => setForm({ ...form, data: e.target.value })} /></FormField>
-        <FormField label="Hora" id="reuniao-hora"><input className="field" id="reuniao-hora" type="time" required value={form.hora} onChange={e => setForm({ ...form, hora: e.target.value })} /></FormField>
-        <div className="sm:col-span-2"><FormField label="Participantes" id="reuniao-participantes"><input className="field" id="reuniao-participantes" required maxLength={1000} placeholder="Nomes separados por vírgulas" value={form.participantes} onChange={e => setForm({ ...form, participantes: e.target.value })} /></FormField></div>
+      <form noValidate onSubmit={guardar} className="mt-4 grid gap-4 sm:grid-cols-2">
+        <FormField label="Data" id="reuniao-data" error={fieldErrors.data}><input className="field" id="reuniao-data" type="date" required value={form.data} onChange={e => setForm({ ...form, data: e.target.value })} /></FormField>
+        <FormField label="Hora" id="reuniao-hora" error={fieldErrors.hora}><input className="field" id="reuniao-hora" type="time" required value={form.hora} onChange={e => setForm({ ...form, hora: e.target.value })} /></FormField>
+        <div className="sm:col-span-2"><FormField label="Participantes" id="reuniao-participantes" error={fieldErrors.participantes}><input className="field" id="reuniao-participantes" required maxLength={1000} placeholder="Nomes separados por vírgulas" value={form.participantes} onChange={e => setForm({ ...form, participantes: e.target.value })} /></FormField></div>
         <div><button className="btn btn-primary" disabled={saving} type="submit">{saving ? 'A guardar...' : 'Guardar reunião'}</button></div>
       </form>
     </section>}
