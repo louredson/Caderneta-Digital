@@ -289,10 +289,12 @@ const dataHojeEmLuanda = () => {
 }
 
 const steps = ['Dados gerais', 'Alunos envolvidos', 'Intervenientes', 'Descrição', 'Revisão']
+type IncidentValidation = Partial<Record<'date'|'location'|'type'|'students'|'people'|'description',string>>
 
 export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (i: Incident) => Promise<string> }) {
   const nav = useNavigate()
   const [step, setStep] = useState(0)
+  const [fieldErrors, setFieldErrors] = useState<IncidentValidation>({})
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState(() => ({
@@ -306,30 +308,24 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
     description: '',
   }))
   const next = () => {
-    if (step === 0 && form.date > dataHojeEmLuanda()) {
-      setError('A data da ocorrência não pode ser futura. Escolha hoje ou uma data anterior.')
-      return
+    const nextErrors: IncidentValidation = {}
+    if (step === 0) {
+      if (!form.date) nextErrors.date = 'Indique a data da ocorrência.'
+      else if (form.date > dataHojeEmLuanda()) nextErrors.date = 'Escolha hoje ou uma data anterior; a data não pode ser futura.'
+      if (!form.location.trim()) nextErrors.location = 'Indique o local onde aconteceu a ocorrência.'
+      if (!form.type.trim()) nextErrors.type = 'Indique o tipo de ocorrência.'
     }
-    if (step === 0 && (!form.date || !form.location.trim() || !form.type.trim())) {
-      setError('Preencha a data, o local e o tipo de ocorrência para continuar.')
-      return
-    }
-    if (step === 1 && !form.students.length) {
-      setError('Seleccione pelo menos um aluno envolvido.')
-      return
-    }
-    if (step === 2 && !form.people.trim()) {
-      setError('Indique pelo menos um interveniente.')
-      return
-    }
-    if (step === 3 && form.description.trim().length < 10) {
-      setError('Descreva a ocorrência com pelo menos 10 caracteres.')
-      return
-    }
-    setError('')
+    if (step === 1 && !form.students.length) nextErrors.students = 'Seleccione pelo menos um aluno envolvido.'
+    if (step === 2 && !form.people.trim()) nextErrors.people = 'Indique pelo menos um interveniente.'
+    if (step === 3 && form.description.trim().length < 10) nextErrors.description = 'Descreva o que aconteceu com pelo menos 10 caracteres.'
+    setFieldErrors(nextErrors); setError('')
+    if (Object.keys(nextErrors).length) return
     setStep(step + 1)
   }
-  const update = (key: string, value: string) => setForm({ ...form, [key]: value })
+  const update = (key: 'date'|'location'|'type'|'severity'|'people'|'witnesses'|'description', value: string) => {
+    setForm({ ...form, [key]: value })
+    setFieldErrors(current => ({ ...current, [key]: undefined }))
+  }
   return (
     <>
       <PageHeader eyebrow="OCORRÊNCIAS" title="Nova ocorrência" description="Registe a situação com informação clara e objectiva." />
@@ -368,13 +364,13 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
           <div className="flex flex-col gap-5">
             {step === 0 && (
               <>
-                <FormField label="Data da ocorrência" id="date">
+                <FormField label="Data da ocorrência" id="date" error={fieldErrors.date}>
                   <input className="field" type="date" id="date" max={dataHojeEmLuanda()} value={form.date} onChange={(e) => update('date', e.target.value)} />
                 </FormField>
-                <FormField label="Local" id="location">
+                <FormField label="Local" id="location" error={fieldErrors.location}>
                   <input className="field" id="location" maxLength={100} placeholder="Ex.: sala de aula" value={form.location} onChange={(e) => update('location', e.target.value)} />
                 </FormField>
-                <FormField label="Tipo de ocorrência" id="type">
+                <FormField label="Tipo de ocorrência" id="type" error={fieldErrors.type}>
                   <input className="field" id="type" maxLength={100} placeholder="Ex.: atraso recorrente" value={form.type} onChange={(e) => update('type', e.target.value)} />
                 </FormField>
                 <FormField label="Gravidade" id="severity">
@@ -387,7 +383,7 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
               </>
             )}
             {step === 1 && (
-              <fieldset>
+              <fieldset aria-invalid={!!fieldErrors.students} aria-describedby={fieldErrors.students ? 'incident-students-error' : undefined}>
                 <legend className="label">Alunos envolvidos</legend>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {students.map((s) => (
@@ -395,12 +391,10 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
                       <input
                         type="checkbox"
                         checked={form.students.includes(s.id)}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            students: e.target.checked ? [...form.students, s.id] : form.students.filter((x) => x !== s.id),
-                          })
-                        }
+                        onChange={(e) => {
+                          setForm({ ...form, students: e.target.checked ? [...form.students, s.id] : form.students.filter((x) => x !== s.id) })
+                          setFieldErrors(current => ({ ...current, students: undefined }))
+                        }}
                       />
                       <Avatar name={s.name} />
                       <span>
@@ -410,11 +404,12 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
                     </label>
                   ))}
                 </div>
+                {fieldErrors.students && <p id="incident-students-error" role="alert" aria-live="assertive" className="mt-2 text-sm text-[#a34442]">{fieldErrors.students}</p>}
               </fieldset>
             )}
             {step === 2 && (
               <>
-                <FormField label="Intervenientes" id="people">
+                <FormField label="Intervenientes" id="people" error={fieldErrors.people}>
                   <input className="field" id="people" placeholder="Nome e função" value={form.people} onChange={(e) => update('people', e.target.value)} />
                 </FormField>
                 <FormField label="Testemunhas" id="witnesses">
@@ -423,7 +418,7 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
               </>
             )}
             {step === 3 && (
-              <FormField label="Descrição detalhada" id="description">
+              <FormField label="Descrição detalhada" id="description" error={fieldErrors.description}>
                 <textarea className="field min-h-40" id="description" placeholder="Descreva o que aconteceu..." value={form.description} onChange={(e) => update('description', e.target.value)} />
               </FormField>
             )}

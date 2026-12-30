@@ -9,21 +9,25 @@ const msg = (e: unknown) => (e instanceof Error ? e.message : 'Não foi possíve
 
 export function EditStudent({ students }: { students: Student[] }) {
   const { id } = useParams(); const nav = useNavigate(); const { reload, classes } = useData(); const [err, setErr] = useState('')
+  const [nameError, setNameError] = useState('')
   const s = students.find((x) => x.id === id)
   if (!s) return <EmptyState title="Aluno não encontrado" description="Volte à lista de alunos." />
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErr('')
     const f = new FormData(e.currentTarget)
+    const name = String(f.get('name') || '').trim()
+    if (name.length < 3) { setNameError('Introduza o nome completo do aluno (pelo menos 3 caracteres).'); return }
+    setNameError('')
     try {
       await api(`/alunos/${s!.dbId}`, { method: 'PATCH', json: {
-        nome: f.get('name'), turmaId: classes.find((c) => c.name === f.get('class'))?.id, encarregado: f.get('guardian') !== (s!.guardian === '—' ? '' : s!.guardian) || f.get('phone') !== (s!.phone === '—' ? '' : s!.phone) ? { nome: f.get('guardian'), telefone: f.get('phone') } : undefined } })
+        nome: name, turmaId: classes.find((c) => c.name === f.get('class'))?.id, encarregado: f.get('guardian') !== (s!.guardian === '—' ? '' : s!.guardian) || f.get('phone') !== (s!.phone === '—' ? '' : s!.phone) ? { nome: f.get('guardian'), telefone: f.get('phone') } : undefined } })
       await reload(); nav(`/alunos/${s!.id}`)
     } catch (e2) { setErr(msg(e2)) }
   }
   return <>
     <PageHeader eyebrow="ALUNOS / EDITAR" title={`Editar ${s.name}`} description="Actualize os dados do aluno e do encarregado de educação." />
-    <form onSubmit={submit} className="card grid max-w-2xl gap-5 p-6">
-      <FormField id="e-name" label="Nome completo"><input id="e-name" name="name" className="field" defaultValue={s.name} required minLength={3} maxLength={120} /></FormField>
+    <form noValidate onSubmit={submit} className="card grid max-w-2xl gap-5 p-6">
+      <FormField id="e-name" label="Nome completo" error={nameError}><input id="e-name" name="name" className="field" defaultValue={s.name} required minLength={3} maxLength={120} /></FormField>
       <FormField id="e-class" label="Turma"><select id="e-class" name="class" className="field" defaultValue={s.className}>{classes.map((c) => <option key={c.name}>{c.name}</option>)}</select></FormField>
       <FormField id="e-guardian" label="Encarregado de educação"><input id="e-guardian" name="guardian" maxLength={120} className="field" defaultValue={s.guardian === '—' ? '' : s.guardian} /></FormField>
       <FormField id="e-phone" label="Telefone do encarregado"><input id="e-phone" name="phone" type="tel" maxLength={25} className="field" defaultValue={s.phone === '—' ? '' : s.phone} /></FormField>
@@ -40,13 +44,25 @@ export function ClassForm() {
   const { id } = useParams(); const nav = useNavigate(); const { reload, classes } = useData()
   const atual = id ? classes.find((c) => c.id === Number(id)) : undefined
   const [op, setOp] = useState<Opcoes>({ cursos: [], turnos: [], classes: [] }); const [err, setErr] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<'name'|'course'|'shift'|'grade',string>>>({})
   useEffect(() => { api<Opcoes>('/turmas/opcoes').then(setOp).catch(() => {}) }, [])
   if (id && !atual) return <EmptyState title="Turma não encontrada" description="Volte à lista de turmas." />
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setErr('')
     const f = new FormData(e.currentTarget)
-    const json = { nome: f.get('name'), curso: f.get('course'), turno: f.get('shift'), classe: f.get('grade') }
+    const nome = String(f.get('name') || '').trim()
+    const curso = String(f.get('course') || '').trim()
+    const turno = String(f.get('shift') || '').trim()
+    const classe = String(f.get('grade') || '').trim()
+    const nextErrors: typeof fieldErrors = {}
+    if (!nome) nextErrors.name = 'Indique o nome da turma, por exemplo, 10ª C.'
+    if (!curso) nextErrors.course = 'Indique o curso da turma.'
+    if (!turno) nextErrors.shift = 'Indique o turno da turma.'
+    if (!classe) nextErrors.grade = 'Indique a classe da turma.'
+    setFieldErrors(nextErrors)
+    if (Object.keys(nextErrors).length) return
+    const json = { nome, curso, turno, classe }
     try {
       await api(atual ? `/turmas/${atual.id}` : '/turmas', { method: atual ? 'PATCH' : 'POST', json })
       await reload(); nav('/turmas')
@@ -55,11 +71,11 @@ export function ClassForm() {
   const lista = (nome: string, itens: string[]) => <datalist id={nome}>{itens.map((i) => <option key={i} value={i} />)}</datalist>
   return <>
     <PageHeader eyebrow="TURMAS" title={atual ? `Editar turma ${atual.name}` : 'Nova turma'} description="Escolha um valor existente ou escreva um novo curso, turno ou classe." />
-    <form onSubmit={submit} className="card grid max-w-2xl gap-5 p-6">
-      <FormField id="c-name" label="Nome da turma"><input id="c-name" name="name" maxLength={20} className="field" defaultValue={atual?.name} placeholder="Ex.: 10ª C" required /></FormField>
-      <FormField id="c-course" label="Curso"><input id="c-course" name="course" maxLength={80} className="field" list="l-cursos" defaultValue={atual?.course} required />{lista('l-cursos', op.cursos)}</FormField>
-      <FormField id="c-shift" label="Turno"><input id="c-shift" name="shift" maxLength={30} className="field" list="l-turnos" defaultValue={atual?.shift} required />{lista('l-turnos', op.turnos)}</FormField>
-      <FormField id="c-grade" label="Classe"><input id="c-grade" name="grade" maxLength={30} className="field" list="l-classes" defaultValue={atual?.grade} required />{lista('l-classes', op.classes)}</FormField>
+    <form noValidate onSubmit={submit} className="card grid max-w-2xl gap-5 p-6">
+      <FormField id="c-name" label="Nome da turma" error={fieldErrors.name}><input id="c-name" name="name" maxLength={20} className="field" defaultValue={atual?.name} placeholder="Ex.: 10ª C" required /></FormField>
+      <FormField id="c-course" label="Curso" error={fieldErrors.course}><input id="c-course" name="course" maxLength={80} className="field" list="l-cursos" defaultValue={atual?.course} required />{lista('l-cursos', op.cursos)}</FormField>
+      <FormField id="c-shift" label="Turno" error={fieldErrors.shift}><input id="c-shift" name="shift" maxLength={30} className="field" list="l-turnos" defaultValue={atual?.shift} required />{lista('l-turnos', op.turnos)}</FormField>
+      <FormField id="c-grade" label="Classe" error={fieldErrors.grade}><input id="c-grade" name="grade" maxLength={30} className="field" list="l-classes" defaultValue={atual?.grade} required />{lista('l-classes', op.classes)}</FormField>
       {err && <p role="alert" className="text-sm text-[#a34442]">{err}</p>}
       <div className="flex gap-3"><button className="btn btn-primary">Guardar turma</button><button type="button" className="btn btn-light" onClick={() => nav('/turmas')}>Cancelar</button></div>
     </form>
