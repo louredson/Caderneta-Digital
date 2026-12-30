@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useTitulo } from '@/lib/titulo'
-import { ArrowRight, BookOpenCheck, ShieldCheck } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, LoaderCircle, ShieldCheck } from 'lucide-react'
 import { DataTable, FormField, PageHeader, PageHighlights, StatusBadge } from './common'
 import { api, setToken } from '@/lib/api'
 import { PERFIL_LABEL, useSession, type SessionUser } from '@/lib/session'
@@ -9,11 +9,18 @@ export function Login({ onLogin }: { onLogin: (u: SessionUser) => void }) {
   useTitulo('Iniciar sessão')
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+  const [slow, setSlow] = useState(false)
+
+  useEffect(() => {
+    if (!pending) return
+    const timer = window.setTimeout(() => setSlow(true), 8000)
+    return () => window.clearTimeout(timer)
+  }, [pending])
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
-    setError(''); setPending(true)
+    setError(''); setSlow(false); setPending(true)
     try {
       const r = await api<{ token: string; user: SessionUser }>('/auth/login', { method: 'POST', json: { email: f.get('email'), password: f.get('password') } })
       setToken(r.token)
@@ -23,7 +30,7 @@ export function Login({ onLogin }: { onLogin: (u: SessionUser) => void }) {
     } finally { setPending(false) }
   }
 
-  return <main className="flex min-h-screen items-center justify-center bg-[#edf5f7] p-5"><div className="card grid w-full max-w-4xl overflow-hidden md:grid-cols-2"><div className="hidden flex-col justify-between bg-[var(--dashboard-blue)] p-10 md:flex"><div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-xl bg-primary text-white"><BookOpenCheck/></span><strong className="text-lg">Caderneta Digital</strong></div><div><span className="flex size-16 items-center justify-center rounded-2xl bg-[var(--dashboard-lilac)] text-[var(--dashboard-ink)]"><ShieldCheck size={32}/></span><p className="mt-6 text-3xl font-bold leading-tight">Cuidar da escola começa por acompanhar.</p><p className="mt-4 leading-relaxed text-[#2f4f5c]">Um espaço para organizar o turno, acompanhar situações e construir uma comunidade escolar mais próxima.</p></div><p className="text-xs text-[#2f4f5c]">COORDENAÇÃO DE TURNO · ENSINO TÉCNICO-PROFISSIONAL</p></div><div className="p-7 md:p-10"><p className="text-xs font-bold tracking-widest text-primary">BEM-VINDO</p><h1 className="mt-3 text-2xl font-bold">Entrar na caderneta</h1><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Aceda ao espaço de acompanhamento da sua escola.</p><form className="mt-8 flex flex-col gap-5" onSubmit={submit}><FormField label="E-mail" id="login-email"><input id="login-email" name="email" type="email" autoComplete="username" className="field" placeholder="nome@escola.ao" required/></FormField><FormField label="Palavra-passe" id="login-password" error={error}><input id="login-password" name="password" type="password" autoComplete="current-password" className="field" placeholder="Introduza a palavra-passe" required/></FormField><button className="btn btn-primary w-full" disabled={pending}>{pending ? 'A entrar...' : 'Entrar'} <ArrowRight size={16}/></button></form><p className="mt-5 text-center text-xs text-muted-foreground">Não existe registo público. Contacte a administração da escola.</p></div></div></main>
+  return <main className="flex min-h-screen items-center justify-center bg-[#edf5f7] p-5"><div className="card grid w-full max-w-4xl overflow-hidden md:grid-cols-2"><div className="hidden flex-col justify-between bg-[var(--dashboard-blue)] p-10 md:flex"><div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-xl bg-primary text-white"><BookOpenCheck/></span><strong className="text-lg">Caderneta Digital</strong></div><div><span className="flex size-16 items-center justify-center rounded-2xl bg-[var(--dashboard-lilac)] text-[var(--dashboard-ink)]"><ShieldCheck size={32}/></span><p className="mt-6 text-3xl font-bold leading-tight">Cuidar da escola começa por acompanhar.</p><p className="mt-4 leading-relaxed text-[#2f4f5c]">Um espaço para organizar o turno, acompanhar situações e construir uma comunidade escolar mais próxima.</p></div><p className="text-xs text-[#2f4f5c]">COORDENAÇÃO DE TURNO · ENSINO TÉCNICO-PROFISSIONAL</p></div><div className="p-7 md:p-10"><p className="text-xs font-bold tracking-widest text-primary">BEM-VINDO</p><h1 className="mt-3 text-2xl font-bold">Entrar na caderneta</h1><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Aceda ao espaço de acompanhamento da sua escola.</p><form className="mt-8 flex flex-col gap-5" onSubmit={submit}><FormField label="E-mail" id="login-email"><input id="login-email" name="email" type="email" autoComplete="username" className="field" placeholder="nome@escola.ao" required/></FormField><FormField label="Palavra-passe" id="login-password" error={error}><input id="login-password" name="password" type="password" autoComplete="current-password" className="field" placeholder="Introduza a palavra-passe" required/></FormField><button type="submit" className="btn btn-primary w-full" disabled={pending} aria-busy={pending}>{pending ? <><LoaderCircle size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true"/> A entrar...</> : <>Entrar <ArrowRight size={16} aria-hidden="true"/></>}</button><div role="status" aria-live="polite" className="text-sm text-muted-foreground">{pending && (slow ? 'O servidor pode estar a iniciar. Aguarde um pouco mais enquanto tentamos entrar.' : 'A aguardar resposta do servidor...')}</div></form><p className="mt-5 text-center text-xs text-muted-foreground">Não existe registo público. Contacte a administração da escola.</p></div></div></main>
 }
 
 interface UserRow { id: number; nome: string; email: string; perfil: keyof typeof PERFIL_LABEL; ativo: number }
