@@ -3,6 +3,7 @@ import { api } from '@/lib/api'
 import { formatDate } from '@/lib/tipos'
 import { useSession } from '@/lib/session'
 import { FormField, SectionHeading } from './common'
+import { useNotifiedAction, useToast } from './toasts'
 
 type Contacto = { id: number; data: string; meio: string; resumo: string }
 const hoje = () => {
@@ -14,13 +15,14 @@ const hoje = () => {
 }
 
 export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { canWrite } = useSession()
   const [contactos, setContactos] = useState<Contacto[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<'data'|'resumo',string>>>({})
-  const [notice, setNotice] = useState('')
   const [form, setForm] = useState({ data: hoje(), meio: 'Telefone', resumo: '' })
   const caminho = '/ocorrencias/' + ocorrenciaId + '/contactos'
   const carregar = useCallback(async () => {
@@ -36,19 +38,18 @@ export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) 
 
   async function guardar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setError(''); setNotice('')
+    setError('')
     const nextErrors: typeof fieldErrors = {}
     if (!form.data) nextErrors.data = 'Indique a data do contacto.'
     else if (form.data > hoje()) nextErrors.data = 'Escolha hoje ou uma data anterior para o contacto.'
     if (!form.resumo.trim()) nextErrors.resumo = 'Escreva um resumo do contacto.'
     setFieldErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
     setSaving(true)
     try {
-      await api(caminho, { method: 'POST', json: form })
+      await notifyAction(() => api(caminho, { method: 'POST', json: form }), 'Contacto registado.')
       setForm({ data: hoje(), meio: 'Telefone', resumo: '' })
       await carregar()
-      setNotice('Contacto registado.')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Não foi possível guardar o contacto.')
     } finally { setSaving(false) }
@@ -57,7 +58,6 @@ export function ContactosOcorrencia({ ocorrenciaId }: { ocorrenciaId: number }) 
   return <section className="card p-6">
     <SectionHeading title="Contactos com encarregados" />
     {error && <p role="alert" className="mt-3 text-sm text-[#a34442]">{error}</p>}
-    {notice && <p role="status" className="mt-3 text-sm text-primary">{notice}</p>}
     {loading ? <p className="mt-4 text-sm">A carregar contactos…</p>
       : contactos.length ? <ul className="mt-4 divide-y divide-border">
         {contactos.map(c => <li key={c.id} className="py-3">

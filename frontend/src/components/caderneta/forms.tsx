@@ -4,10 +4,13 @@ import { EmptyState, FormField, PageHeader } from './common'
 import { api } from '@/lib/api'
 import { useData } from '@/lib/session'
 import type { Student } from '@/lib/tipos'
+import { useNotifiedAction, useToast } from './toasts'
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : 'Não foi possível guardar. Tente novamente.')
 
 export function EditStudent({ students }: { students: Student[] }) {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { id } = useParams(); const nav = useNavigate(); const { reload, classes } = useData(); const [err, setErr] = useState('')
   const [nameError, setNameError] = useState('')
   const s = students.find((x) => x.id === id)
@@ -16,11 +19,11 @@ export function EditStudent({ students }: { students: Student[] }) {
     e.preventDefault(); setErr('')
     const f = new FormData(e.currentTarget)
     const name = String(f.get('name') || '').trim()
-    if (name.length < 3) { setNameError('Introduza o nome completo do aluno (pelo menos 3 caracteres).'); return }
+    if (name.length < 3) { setNameError('Introduza o nome completo do aluno (pelo menos 3 caracteres).'); notify('error', 'Verifique os campos assinalados.'); return }
     setNameError('')
     try {
-      await api(`/alunos/${s!.dbId}`, { method: 'PATCH', json: {
-        nome: name, turmaId: classes.find((c) => c.name === f.get('class'))?.id, encarregado: f.get('guardian') !== (s!.guardian === '—' ? '' : s!.guardian) || f.get('phone') !== (s!.phone === '—' ? '' : s!.phone) ? { nome: f.get('guardian'), telefone: f.get('phone') } : undefined } })
+      await notifyAction(() => api(`/alunos/${s!.dbId}`, { method: 'PATCH', json: {
+        nome: name, turmaId: classes.find((c) => c.name === f.get('class'))?.id, encarregado: f.get('guardian') !== (s!.guardian === '—' ? '' : s!.guardian) || f.get('phone') !== (s!.phone === '—' ? '' : s!.phone) ? { nome: f.get('guardian'), telefone: f.get('phone') } : undefined } }), 'Aluno actualizado.')
       await reload(); nav(`/alunos/${s!.id}`)
     } catch (e2) { setErr(msg(e2)) }
   }
@@ -41,6 +44,8 @@ interface Opcoes { cursos: string[]; turnos: string[]; classes: string[] }
 
 /** Criar (/turmas/nova) ou editar (/turmas/:id/editar) uma turma. Curso, turno e classe aceitam um nome novo. */
 export function ClassForm() {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { id } = useParams(); const nav = useNavigate(); const { reload, classes } = useData()
   const atual = id ? classes.find((c) => c.id === Number(id)) : undefined
   const [op, setOp] = useState<Opcoes>({ cursos: [], turnos: [], classes: [] }); const [err, setErr] = useState('')
@@ -61,10 +66,10 @@ export function ClassForm() {
     if (!turno) nextErrors.shift = 'Indique o turno da turma.'
     if (!classe) nextErrors.grade = 'Indique a classe da turma.'
     setFieldErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
     const json = { nome, curso, turno, classe }
     try {
-      await api(atual ? `/turmas/${atual.id}` : '/turmas', { method: atual ? 'PATCH' : 'POST', json })
+      await notifyAction(() => api(atual ? `/turmas/${atual.id}` : '/turmas', { method: atual ? 'PATCH' : 'POST', json }), atual ? 'Turma actualizada.' : 'Turma registada.')
       await reload(); nav('/turmas')
     } catch (e2) { setErr(msg(e2)) }
   }

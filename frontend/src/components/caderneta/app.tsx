@@ -12,9 +12,10 @@ import type { Incident, Klass, Measure, Student } from '@/lib/tipos'
 import { api, clearToken, getToken } from '@/lib/api'
 import { refOcorrencia, toClass, toIncident, toMeasure, toStudent } from '@/lib/adapters'
 import { DataContext, PERFIL_LABEL, SessionContext, type SessionUser } from '@/lib/session'
+import { ToastProvider, useNotifiedAction } from './toasts'
 
 export function App() {
-  return <BrowserRouter><Root /></BrowserRouter>
+  return <BrowserRouter><ToastProvider><Root /></ToastProvider></BrowserRouter>
 }
 
 function Root() {
@@ -43,6 +44,7 @@ function Root() {
 }
 
 function Shell({ user }: { user: SessionUser }) {
+  const notifyAction = useNotifiedAction()
   const role = PERFIL_LABEL[user.perfil]
   const [classes, setClasses] = useState<Klass[]>([])
   const [students, setStudents] = useState<Student[]>([])
@@ -66,13 +68,13 @@ function Shell({ user }: { user: SessionUser }) {
 
   const addStudent = async (s: Student) => {
     const turmaId = classes.find((c) => c.name === s.className)?.id
-    await api('/alunos', { method: 'POST', json: { nome: s.name, turmaId, encarregado: { nome: s.guardian, telefone: s.phone, parentesco: s.guardianRelation } } })
+    await notifyAction(() => api('/alunos', { method: 'POST', json: { nome: s.name, turmaId, encarregado: { nome: s.guardian, telefone: s.phone, parentesco: s.guardianRelation } } }), 'Aluno registado.')
     await reload()
   }
   const addIncident = async (i: Incident) => {
     const alunos = i.students.map((id) => students.find((s) => s.id === id)?.dbId).filter(Boolean)
-    const r = await api<{ id: number }>('/ocorrencias', { method: 'POST', json: {
-      data: i.date, local: i.location, tipo: i.type, gravidade: i.severity, descricao: i.description, intervenientes: i.people, testemunhas: i.witnesses, alunos } })
+    const r = await notifyAction(() => api<{ id: number }>('/ocorrencias', { method: 'POST', json: {
+      data: i.date, local: i.location, tipo: i.type, gravidade: i.severity, descricao: i.description, intervenientes: i.people, testemunhas: i.witnesses, alunos } }), 'Ocorrência registada.')
     await reload()
     return refOcorrencia(r.id)
   }

@@ -3,6 +3,7 @@ import { useTitulo } from '@/lib/titulo'
 import { ArrowRight, BookOpenCheck, LoaderCircle, ShieldCheck } from 'lucide-react'
 import { DataTable, FormField, PageHeader, PageHighlights, StatusBadge } from './common'
 import { api, setToken } from '@/lib/api'
+import { useNotifiedAction, useToast } from './toasts'
 import { PERFIL_LABEL, useSession, type SessionUser } from '@/lib/session'
 
 export function Login({ onLogin }: { onLogin: (u: SessionUser) => void }) {
@@ -44,6 +45,8 @@ export function Login({ onLogin }: { onLogin: (u: SessionUser) => void }) {
 interface UserRow { id: number; nome: string; email: string; perfil: keyof typeof PERFIL_LABEL; ativo: number }
 
 export function UsersPage() {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { user } = useSession()
   const [list, setList] = useState<UserRow[]>([])
   const [open, setOpen] = useState(false)
@@ -56,7 +59,7 @@ export function UsersPage() {
 
   async function patch(id: number, json: Record<string, unknown>) {
     setError('')
-    try { await api(`/utilizadores/${id}`, { method: 'PATCH', json }); setPwFor(null); await load() } catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível actualizar.') }
+    try { await notifyAction(() => api(`/utilizadores/${id}`, { method: 'PATCH', json }), 'Utilizador actualizado.'); setPwFor(null); await load() } catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível actualizar.') }
   }
   async function create(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -70,9 +73,9 @@ export function UsersPage() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = 'Introduza um endereço de e-mail válido, por exemplo, nome@escola.ao.'
     if (password.length < 8) nextErrors.password = 'A palavra-passe deve ter pelo menos 8 caracteres.'
     setCreateErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
     try {
-      await api('/utilizadores', { method: 'POST', json: { nome: name, email, perfil: f.get('role'), password } })
+      await notifyAction(() => api('/utilizadores', { method: 'POST', json: { nome: name, email, perfil: f.get('role'), password } }), 'Utilizador registado.')
       setOpen(false); load()
     } catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível criar o utilizador.') }
   }

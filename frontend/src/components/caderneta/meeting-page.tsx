@@ -3,6 +3,7 @@ import { api } from '@/lib/api'
 import { formatDate } from '@/lib/tipos'
 import { useSession } from '@/lib/session'
 import { FormField, PageHeader } from './common'
+import { useNotifiedAction, useToast } from './toasts'
 
 type Reuniao = { id: number; data: string; hora: string; participantes: string; realizada: boolean | number }
 const agoraEmLuanda = () => new Intl.DateTimeFormat('sv-SE', {
@@ -11,12 +12,13 @@ const agoraEmLuanda = () => new Intl.DateTimeFormat('sv-SE', {
 }).format(new Date()).replace(' ', 'T')
 
 export function MeetingsPage() {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { canWrite } = useSession()
   const [reunioes, setReunioes] = useState<Reuniao[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<'data'|'hora'|'participantes',string>>>({})
-  const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({ data: '', hora: '', participantes: '' })
   const carregar = useCallback(async () => {
@@ -37,22 +39,20 @@ export function MeetingsPage() {
     if (!form.participantes.trim()) nextErrors.participantes = 'Indique quem vai participar na reunião.'
     if (form.data && form.hora && (form.data + 'T' + form.hora) < agoraEmLuanda()) nextErrors.data = 'Escolha uma data e hora futuras para a reunião.'
     setFieldErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return
-    setSaving(true); setError(''); setNotice('')
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
+    setSaving(true); setError('')
     try {
-      await api('/reunioes', { method: 'POST', json: form })
+      await notifyAction(() => api('/reunioes', { method: 'POST', json: form }), 'Reunião agendada.')
       setForm({ data: '', hora: '', participantes: '' })
-      setNotice('Reunião agendada.')
       await carregar()
     } catch (e) { setError(e instanceof Error ? e.message : 'Não foi possível agendar a reunião.') }
     finally { setSaving(false) }
   }
 
   async function realizar(id: number) {
-    setSaving(true); setError(''); setNotice('')
+    setSaving(true); setError('')
     try {
-      await api('/reunioes/' + id + '/realizar', { method: 'PATCH' })
-      setNotice('Reunião marcada como realizada.')
+      await notifyAction(() => api('/reunioes/' + id + '/realizar', { method: 'PATCH' }), 'Reunião marcada como realizada.')
       await carregar()
     } catch (e) { setError(e instanceof Error ? e.message : 'Não foi possível actualizar a reunião.') }
     finally { setSaving(false) }
@@ -74,7 +74,6 @@ export function MeetingsPage() {
   return <>
     <PageHeader eyebrow="ACOMPANHAMENTO" title="Reuniões" description="Agende e acompanhe as reuniões de acompanhamento." />
     {error && <p role="alert" className="mb-4 text-sm text-[#a34442]">{error}</p>}
-    {notice && <p role="status" className="mb-4 text-sm text-primary">{notice}</p>}
     {canWrite && <section className="card mb-5 p-5">
       <h2 className="font-bold">Agendar reunião</h2>
       <form noValidate onSubmit={guardar} className="mt-4 grid gap-4 sm:grid-cols-2">
