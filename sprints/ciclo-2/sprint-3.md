@@ -20,7 +20,7 @@ Dar continuidade às funcionalidades previstas para a Sprint 3 e corrigir os pro
 | #13 — Agendar reuniões | Edson | Dorivaldo | Concluída | Agendamento, lista e marcação como realizada testados. PR [#52](https://github.com/louredson/Caderneta-Digital/pull/52) integrado em 29/12/2026. |
 | #33 — Avisar sobre datas futuras no primeiro passo da ocorrência | Edson | Dorivaldo | Concluída | Bloqueio no primeiro passo e resposta 400 do servidor testados. PR [#54](https://github.com/louredson/Caderneta-Digital/pull/54) integrado em 29/12/2026. |
 | #27 — Carregamento do login | Edson | Dorivaldo | Concluída | Botão desativado com indicador durante a espera e mensagem após 8 segundos. PR [#59](https://github.com/louredson/Caderneta-Digital/pull/59) integrado em 30/12/2026. |
-| #36 — Rever os dados fictícios publicados | Dorivaldo | Faustino | Por preencher | Confirmar os dados de exemplo. |
+| #36 — Rever os dados fictícios publicados | Dorivaldo | Faustino | Adiada | A equipa decidiu manter os dados fictícios por agora. Sprint de destino por definir. |
 | #37 — Mostrar todos os alunos envolvidos na ocorrência | Dorivaldo | Faustino | Integrada; teste manual pendente | A listagem passou a apresentar todos os alunos envolvidos. O PR regista compilação concluída e teste manual pendente por problema de ligação MySQL local. PR [#58](https://github.com/louredson/Caderneta-Digital/pull/58) integrado em 30/12/2026. |
 
 Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quadro. O plano PDF também propõe as issues #37 e #38. No quadro, a #37 está na Sprint 3 e foi integrada no PR #58 em 30/12/2026. A #38 permanece na Sprint 4.
@@ -31,13 +31,13 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 
 - **Faustino:** Implementei a #11. Testei o registo de um encarregado, a associação a dois alunos e a apresentação nas fichas. Executei os testes automáticos, a compilação e o lint do frontend. Abri o PR #50 e fiz o merge após aprovação.
 - **Edson:** Reviu e aprovou o PR #50 da #11.
-- **Dorivaldo:** Por preencher.
+- **Dorivaldo:** Sem registo diário.
 
 ### 29/12/2026
 
 - **Faustino:** Aprovei o PR #52 da #13 e o PR #54 da #33. Implementei a #12 e testei o registo de contactos por telefone e presencial. Confirmei que os contactos permanecem após recarregar a página. Abri o PR #56 e fiz o merge após aprovação.
 - **Edson:** Aprovei o PR #56 da #12. Implementei e testei o agendamento de reuniões na #13. Abri o PR #52 e fiz o merge após a aprovação. Corrigi e testei a validação da data futura na #33. Abri o PR #54 e fiz o merge após a aprovação.
-- **Dorivaldo:** Por preencher.
+- **Dorivaldo:** Sem registo diário.
 
 ### 30/12/2026
 
@@ -47,9 +47,9 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 
 ### 31/12/2026
 
-- **Faustino:** Por preencher.
-- **Edson:** Por preencher.
-- **Dorivaldo:** Por preencher.
+- **Faustino:** Sem registo diário.
+- **Edson:** Sem registo diário.
+- **Dorivaldo:** Sem registo diário.
 
 ## 5. Contribuições individuais
 
@@ -86,29 +86,34 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 
 ## 7. Revisão da Sprint
 
-- Concluído e integrado até 30/12/2026 — #11 ([PR #50](https://github.com/louredson/Caderneta-Digital/pull/50)), #12 ([PR #56](https://github.com/louredson/Caderneta-Digital/pull/56)), #13 ([PR #52](https://github.com/louredson/Caderneta-Digital/pull/52)), #27 ([PR #59](https://github.com/louredson/Caderneta-Digital/pull/59)), #33 ([PR #54](https://github.com/louredson/Caderneta-Digital/pull/54)), #37 ([PR #58](https://github.com/louredson/Caderneta-Digital/pull/58)) e #35 ([PR #60](https://github.com/louredson/Caderneta-Digital/pull/60)).
-- Evidências da #35 — Quatro capturas integradas na PR [#61](https://github.com/louredson/Caderneta-Digital/pull/61), aprovada por Edson e integrada por Faustino em 30/12/2026.
-- Não concluído — Registar as issues, a justificação e a sprint de destino.
-- Demonstração — Por preencher.
-- Retorno do coordenador — Por preencher.
+- Concluído e integrado — #11 (PR #50), #12 (PR #56), #13 (PR #52), #27 (PR #59), #33 (PR #54) e #35 (PR #60). As ligações estão na tabela de contribuições individuais.
+- #37 — Alteração integrada no [PR #58](https://github.com/louredson/Caderneta-Digital/pull/58). O teste manual ficou por confirmar.
+- Evidências da #35 — Quatro capturas integradas no [PR #61](https://github.com/louredson/Caderneta-Digital/pull/61), aprovado por Edson e integrado por Faustino em 30/12/2026.
+- #36 — A equipa decidiu manter os dados fictícios publicados por agora. A remoção ficou adiada, sem sprint de destino definida.
+- Demonstração — Sem registo.
+- Retorno do coordenador — Sem registo.
+- Após a Sprint 3 — A issue #28 foi integrada no [PR #63](https://github.com/louredson/Caderneta-Digital/pull/63) em 02/01/2027.
 
 ## 8. Medidas de fluxo
 
-- WIP máximo — Por preencher. O limite acordado é de 3 issues em «Em curso».
-- Issues com implementação integrada — 7 até 30/12/2026: #11, #12, #13, #27, #33, #35 e #37. As quatro capturas da #35 também foram integradas na PR [#61](https://github.com/louredson/Caderneta-Digital/pull/61). O PR da #37 indica que o teste manual ficou pendente.
-- Issue mais antiga em curso — Por preencher.
-- Tempo de ciclo de três issues — Por preencher com as datas reais de início e conclusão.
+- WIP máximo — 3 issues em «Em curso» ao mesmo tempo, o limite acordado.
+- Issues concluídas — 6 confirmadas na Sprint 3: #11, #12, #13, #27, #33 e #35. A alteração da #37 foi integrada, mas o teste manual ficou por confirmar.
+- Issue mais antiga em curso no fim da Sprint — #36, entrada em «Em curso» em 30/12/2026 às 11h41m58s. A equipa decidiu adiar a remoção dos dados fictícios. Não houve mudança para «Concluído» no período.
+- Tempo de ciclo de três issues — Tempo entre a passagem para «Em curso» e a passagem para «Concluído», incluindo a revisão. Datas do [quadro GitHub](https://github.com/users/louredson/projects/3), em UTC+1.
+  - [#12](https://github.com/louredson/Caderneta-Digital/issues/12) — 29/12/2026, 23h05m56s a 23h23m58s. 18 min 02 s.
+  - [#13](https://github.com/louredson/Caderneta-Digital/issues/13) — 28/12/2026, 23h13m16s a 29/12/2026, 00h08m19s. 55 min 03 s.
+  - [#27](https://github.com/louredson/Caderneta-Digital/issues/27) — 30/12/2026, 22h13m01s a 22h44m15s. 31 min 14 s.
 
 ## 9. Retrospectiva
 
-- Correu bem — Por preencher.
-- Correu mal — Por preencher.
-- Melhorar na próxima sprint — Por preencher.
+- **Correu bem** — Concluímos seis issues na Sprint 3. Repartimos as tarefas e revimos os PRs entre colegas antes do merge. O quadro chegou ao limite acordado de três issues em curso.
+- **Correu mal** — A alteração da #37 foi integrada, mas ficou por confirmar o teste manual. A #36 ficou em curso no quadro, embora a equipa tenha decidido adiar a remoção dos dados fictícios.
+- **Melhorar na próxima sprint** — Confirmar os testes manuais antes de marcar uma issue como concluída. Quando adiarmos uma tarefa, movê-la para o Backlog e registar o motivo e a sprint de destino, se já estiver definida.
 
 ## 10. Fecho
 
-- Último commit integrado no período — Por preencher.
-- Último commit que alterou o ficheiro da Sprint 3 no período — Por preencher.
-- Etiqueta Git da Sprint 3 — Por preencher.
-- Data do fecho documental — Por preencher.
-- PR do fecho — Por preencher.
+- Último commit integrado no período — [c415b81 — merge do PR #62](https://github.com/louredson/Caderneta-Digital/commit/c415b81d0ee9862e83743ad76f2c5223dd6cacb5), em 30/12/2026 às 23h58 (UTC+1).
+- Último commit que alterou o ficheiro da Sprint 3 no período — [59f2f7c](https://github.com/louredson/Caderneta-Digital/commit/59f2f7cb63280b85acce91a7092178e0a9e7b7a1), em 30/12/2026 às 23h54 (UTC+1).
+- Etiqueta Git da Sprint 3 — `ciclo2-sprint-3`, criada localmente no commit [c415b81](https://github.com/louredson/Caderneta-Digital/commit/c415b81d0ee9862e83743ad76f2c5223dd6cacb5), último commit integrado no período.
+- Data do fecho documental — 02/01/2027.
+- PR do fecho — [#64](https://github.com/louredson/Caderneta-Digital/pull/64), aprovado e ainda por integrar.
