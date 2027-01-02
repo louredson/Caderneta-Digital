@@ -6,6 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Avatar, DataTable, EmptyState, FormField, PageHeader, PageHighlights, SectionHeading, StatusBadge, Timeline } from './common'
 import { formatDate, type Incident, type Measure, type Student } from '@/lib/tipos'
+import { useToast } from './toasts'
 
 export function IncidentsPage({ incidents, students }: { incidents: Incident[]; students: Student[] }) {
   const { classes } = useData()
@@ -292,6 +293,7 @@ const steps = ['Dados gerais', 'Alunos envolvidos', 'Intervenientes', 'Descri√ß√
 type IncidentValidation = Partial<Record<'date'|'location'|'type'|'students'|'people'|'description',string>>
 
 export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (i: Incident) => Promise<string> }) {
+  const notify = useToast()
   const nav = useNavigate()
   const [step, setStep] = useState(0)
   const [fieldErrors, setFieldErrors] = useState<IncidentValidation>({})
@@ -319,7 +321,7 @@ export function NewIncident({ students, onAdd }: { students: Student[]; onAdd: (
     if (step === 2 && !form.people.trim()) nextErrors.people = 'Indique pelo menos um interveniente.'
     if (step === 3 && form.description.trim().length < 10) nextErrors.description = 'Descreva o que aconteceu com pelo menos 10 caracteres.'
     setFieldErrors(nextErrors); setError('')
-    if (Object.keys(nextErrors).length) return
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
     setStep(step + 1)
   }
   const update = (key: 'date'|'location'|'type'|'severity'|'people'|'witnesses'|'description', value: string) => {

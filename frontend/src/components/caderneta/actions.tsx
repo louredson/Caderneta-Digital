@@ -5,17 +5,19 @@ import { FormField, StatusBadge } from './common'
 import { api } from '@/lib/api'
 import { useData, useSession } from '@/lib/session'
 import type { Klass, Measure, Student } from '@/lib/tipos'
+import { useNotifiedAction, useToast } from './toasts'
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : 'Não foi possível guardar. Tente novamente.')
 const numero = (id: string) => Number(id.replace(/\D/g, ''))
 
 /** Estado de uma medida: editável por quem pode escrever, só leitura para a direção. */
 export function MeasureStatus({ m }: { m: Measure }) {
+  const notifyAction = useNotifiedAction()
   const { canWrite } = useSession(); const { reload } = useData(); const [err, setErr] = useState('')
   if (!canWrite) return <StatusBadge status={m.status} />
   async function change(estado: string) {
     setErr('')
-    try { await api(`/medidas/${numero(m.id)}`, { method: 'PATCH', json: { estado } }); await reload() } catch (e) { setErr(msg(e)) }
+    try { await notifyAction(() => api(`/medidas/${numero(m.id)}`, { method: 'PATCH', json: { estado } }), 'Estado da medida actualizado.'); await reload() } catch (e) { setErr(msg(e)) }
   }
   return <span className="inline-flex flex-col items-start gap-1">
     <select className="field !min-h-9 !w-auto !py-1 text-sm" aria-label={`Estado da medida: ${m.name}`} value={m.status} onChange={(e) => change(e.target.value)}>
@@ -27,11 +29,12 @@ export function MeasureStatus({ m }: { m: Measure }) {
 
 /** Estado da ocorrência (Nova, Em curso, Resolvida). */
 export function IncidentStatusControl({ incidentId, status }: { incidentId: string; status: string }) {
+  const notifyAction = useNotifiedAction()
   const { canWrite } = useSession(); const { reload } = useData(); const [err, setErr] = useState('')
   if (!canWrite) return null
   async function change(estado: string) {
     setErr('')
-    try { await api(`/ocorrencias/${numero(incidentId)}/estado`, { method: 'PATCH', json: { estado } }); await reload() } catch (e) { setErr(msg(e)) }
+    try { await notifyAction(() => api(`/ocorrencias/${numero(incidentId)}/estado`, { method: 'PATCH', json: { estado } }), 'Estado da ocorrência actualizado.'); await reload() } catch (e) { setErr(msg(e)) }
   }
   return <label className="ml-auto flex items-center gap-2 text-sm font-semibold">Alterar estado
     <select className="field !min-h-9 !w-auto !py-1" value={status} onChange={(e) => change(e.target.value)}>
@@ -42,6 +45,8 @@ export function IncidentStatusControl({ incidentId, status }: { incidentId: stri
 
 /** Formulário para registar uma medida numa ocorrência. */
 export function AddMeasure({ incidentId, incidentDate, students }: { incidentId: string; incidentDate: string; students: Student[] }) {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { canWrite } = useSession(); const { reload } = useData()
   const [open, setOpen] = useState(false); const [err, setErr] = useState(''); const [prazo, setPrazo] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<'aluno'|'descricao'|'prazo',string>>>({})
@@ -56,9 +61,9 @@ export function AddMeasure({ incidentId, incidentDate, students }: { incidentId:
     if (!String(f.get('descricao') || '').trim()) nextErrors.descricao = 'Indique a medida aplicada.'
     if (prazo && prazo < incidentDate) nextErrors.prazo = 'Escolha uma data igual ou posterior à data da ocorrência.'
     setFieldErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
     try {
-      await api('/medidas', { method: 'POST', json: { ocorrenciaId: numero(incidentId), alunoId: Number(f.get('aluno')), descricao: f.get('descricao'), prazo: f.get('prazo') || null } })
+      await notifyAction(() => api('/medidas', { method: 'POST', json: { ocorrenciaId: numero(incidentId), alunoId: Number(f.get('aluno')), descricao: f.get('descricao'), prazo: f.get('prazo') || null } }), 'Medida registada.')
       setOpen(false); await reload()
     } catch (e2) { setErr(msg(e2)) }
   }
@@ -73,11 +78,12 @@ export function AddMeasure({ incidentId, incidentDate, students }: { incidentId:
 
 /** Editar e desactivar um aluno (o histórico mantém-se). */
 export function StudentActions({ student }: { student: Student }) {
+  const notifyAction = useNotifiedAction()
   const { canWrite } = useSession(); const { reload } = useData(); const nav = useNavigate()
   const [confirm, setConfirm] = useState(false); const [err, setErr] = useState('')
   if (!canWrite) return null
   async function desactivar() {
-    try { await api(`/alunos/${student.dbId}`, { method: 'PATCH', json: { ativo: false } }); await reload(); nav('/alunos') } catch (e) { setErr(msg(e)) }
+    try { await notifyAction(() => api(`/alunos/${student.dbId}`, { method: 'PATCH', json: { ativo: false } }), 'Aluno desactivado.'); await reload(); nav('/alunos') } catch (e) { setErr(msg(e)) }
   }
   return <div className="mb-5 flex flex-wrap items-center gap-3">
     <Link to={`/alunos/${student.id}/editar`} className="btn btn-light"><Pencil size={16} /> Editar aluno</Link>

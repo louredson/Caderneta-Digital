@@ -1,11 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api } from '@/lib/api'
 import { useData, useSession } from '@/lib/session'
+import { useNotifiedAction, useToast } from './toasts'
 
 type Guardian = { id: number; nome: string; telefone: string | null; parentesco?: string | null }
 const mensagem = (e: unknown) => e instanceof Error ? e.message : 'Não foi possível concluir a operação.'
 
 export function GuardianManager({ studentId }: { studentId?: number }) {
+  const notifyAction = useNotifiedAction()
+  const notify = useToast()
   const { canWrite } = useSession()
   const { reload } = useData()
   const [linked, setLinked] = useState<Guardian[]>([])
@@ -46,13 +49,13 @@ export function GuardianManager({ studentId }: { studentId?: number }) {
     if (mode === 'new' && !String(f.get('telefone') || '').trim()) nextErrors.telefone = 'Indique o telefone do encarregado.'
     if (!String(f.get('parentesco') || '').trim()) nextErrors.parentesco = 'Indique o parentesco com este aluno.'
     setFieldErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return
+    if (Object.keys(nextErrors).length) { notify('error', 'Verifique os campos assinalados.'); return }
     const dados = mode === 'existing'
       ? { encarregadoId: Number(f.get('encarregadoId')), parentesco: f.get('parentesco') }
       : { nome: f.get('nome'), telefone: f.get('telefone'), parentesco: f.get('parentesco') }
     setSaving(true); setError('')
     try {
-      await api(`/alunos/${studentId}/encarregados`, { method: 'POST', json: dados })
+      await notifyAction(() => api(`/alunos/${studentId}/encarregados`, { method: 'POST', json: dados }), 'Encarregado associado ao aluno.')
       const perfil = await api<{ encarregados: Guardian[] }>(`/alunos/${studentId}`)
       setLinked(perfil.encarregados); setOpen(false); await reload()
     } catch (err) { setError(mensagem(err)) } finally { setSaving(false) }
