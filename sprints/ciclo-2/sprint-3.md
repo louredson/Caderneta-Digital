@@ -114,6 +114,6 @@ Esta distribuição segue as tarefas actualmente atribuídas à Sprint 3 no quad
 
 - Último commit integrado no período — [c415b81 — merge do PR #62](https://github.com/louredson/Caderneta-Digital/commit/c415b81d0ee9862e83743ad76f2c5223dd6cacb5), em 30/12/2026 às 23h58 (UTC+1).
 - Último commit que alterou o ficheiro da Sprint 3 no período — [59f2f7c](https://github.com/louredson/Caderneta-Digital/commit/59f2f7cb63280b85acce91a7092178e0a9e7b7a1), em 30/12/2026 às 23h54 (UTC+1).
-- Etiqueta Git da Sprint 3 — `ciclo2-sprint-3` ainda não criada.
+- Etiqueta Git da Sprint 3 — `ciclo2-sprint-3`, criada localmente no commit [c415b81](https://github.com/louredson/Caderneta-Digital/commit/c415b81d0ee9862e83743ad76f2c5223dd6cacb5), último commit integrado no período.
 - Data do fecho documental — 02/01/2027.
-- PR do fecho — Ainda não aberto.
+- PR do fecho — [#64](https://github.com/louredson/Caderneta-Digital/pull/64), aprovado e ainda por integrar.
